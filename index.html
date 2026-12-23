@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Continuous vowel chart</title>
+<meta name="description" content="Drag a marker across the vowel space and see a phonetic symbol drawn for any vowel, not only the ones IPA has letters for.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Crect x='-20' y='-20' width='40' height='40' rx='8' fill='%230b5563'/%3E%3Cpath d='M-11 4A11 11 0 0 1 11 4M0-7V13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Noto+Sans&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a1e);--ink:light-dark(#10272d,#e8f3f4);--soft:light-dark(#50666c,#9db4b9);--line:light-dark(#8fa5aa,#55707a);--band:light-dark(#e3f3f5,#15303a);--mid:light-dark(#f3fafb,#10242b);--field:#0b5563;--pop:#ff6a3d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Andika,"Noto Sans","Segoe UI",sans-serif;overflow-x:clip}
+main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);min-height:100vh}
+.chart{padding:clamp(16px,3vw,44px);display:flex;flex-direction:column;justify-content:center}
+h1{font-size:clamp(26px,3.2vw,40px);line-height:1.1;margin:0 0 6px}
+p{margin:0;color:var(--soft);max-width:62ch}
+.top{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:end;margin-bottom:12px}
+#map{width:100%;display:block;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}
+#map text{font-family:inherit;fill:var(--soft);font-size:14px}
+#map .ref{cursor:pointer}
+#map .ref .g{stroke:var(--ink);fill:none;stroke-linecap:round;stroke-linejoin:round}
+#map .ref .halo2,#map .ref:hover .halo2{stroke:var(--bg)}
+#map .ref text{fill:var(--ink);font:22px "Noto Sans","Segoe UI",sans-serif}#o-i{font-family:"Noto Sans","Segoe UI",sans-serif}
+#map .ref:hover .g{stroke:var(--pop)}#map .ref:hover text{fill:var(--pop)}
+#mark{cursor:grab;outline:none}#mark:active{cursor:grabbing}
+#mark:focus-visible .halo{stroke:var(--ink);stroke-width:2}
+.glyph{background:var(--field);color:#fff;padding:clamp(16px,3vw,40px);display:flex;flex-direction:column;justify-content:center;gap:18px}
+#big{width:100%;max-width:400px;max-height:56vh;margin:auto;display:block;overflow:visible;fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:2px solid currentColor;border-radius:10px;overflow:hidden}
+button{font:inherit;min-height:44px;padding:4px 14px;border:0;background:none;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--pop);outline-offset:-3px}
+.seg [aria-pressed=true]{background:#fff;color:var(--field)}
+.chart .seg{color:var(--ink)}.chart .seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 18px}
+dt{color:#b9dce2}dd{margin:0;text-align:right}
+#copy{border:2px solid #5b929d;border-radius:10px}
+#how{padding:clamp(28px,4vw,56px) clamp(16px,3vw,44px);background:var(--band)}
+h2{font-size:26px;line-height:1.15;margin:0 0 20px}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+li svg{height:64px;max-width:100%;display:block;margin-bottom:8px;fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round}
+li b{display:block}li{color:var(--soft)}li b{color:var(--ink)}
+@media(max-width:1000px){ul{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){main{display:flex;flex-direction:column;min-height:0}.glyph{order:-1;padding-block:14px;gap:12px}#big{height:170px}dl{font-size:15px}}
+</style>
+</head>
+<body>
+<main>
+<section class="chart">
+  <div class="top">
+    <div><h1>Continuous vowel chart</h1><p>Drag the marker anywhere. Every point has its own symbol.</p></div>
+    <div class="seg" role="group" aria-label="Chart labels"><button id="lab-new" aria-pressed="true">New symbols</button><button id="lab-ipa" aria-pressed="false">IPA</button></div>
+  </div>
+  <svg id="map" aria-label="Vowel chart, front on the left, close at the top"></svg>
+</section>
+<section class="glyph" aria-label="Current symbol">
+  <svg id="big" viewBox="-54 -54 108 108" role="img"></svg>
+  <div class="seg" role="group" aria-label="Lips"><button id="lip-0" aria-pressed="false">Unrounded</button><button id="lip-1" aria-pressed="true">Rounded</button></div>
+  <dl><dt>Height</dt><dd id="o-h"></dd><dt>Position</dt><dd id="o-x"></dd><dt id="o-t">Nearest IPA</dt><dd id="o-i"></dd></dl>
+  <button id="copy">Copy symbol as SVG</button>
+</section>
+</main>
+<section id="how">
+  <h2>How a symbol is built</h2>
+  <ul id="parts"></ul>
+</section>
+<script>
+{
+const $=i=>document.getElementById(i), f=n=>+n.toFixed(2), clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+
+/* The script. x: 0 front … 1 back. h: 0 close … 1 open. All sizes in symbol units. */
+const R=30, STEM=34, LOOP=5.5, E=1e-6;
+function symbol(x,h,round){
+  // Close…close-mid is the upper arc, open-mid…open the lower arc, the line is between them.
+  const part=h<=1/3+E?-1:h>=2/3-E?1:0;
+  const s=clamp((h-(part+1)/3)*3);            // stem travel inside the section
+  const X=(x*2-1)*R, end=-part*R/2;           // arc ends sit at y=end
+  const Y=end+part*Math.sqrt(Math.max(0,R*R-X*X)); // where the stem meets the base stroke
+  const base=part?`M${-R} ${end}A${R} ${R} 0 0 ${part<0?1:0} ${R} ${end}`:`M${-R} 0H${R}`;
+  return `<path d="${base}M${f(X)} ${f(Y-STEM*(1-s))}V${f(Y+STEM*s)}"/>`+
+    (round?`<circle cx="${-R-LOOP}" cy="${end}" r="${LOOP}"/>`:'');
+}
+
+const T=1/3, S=1/6;
+// [unrounded, rounded, x, h]
+const REF=[['i','y',0,0],['ɨ','ʉ',.5,0],['ɯ','u',1,0],['ɪ','ʏ',.22,S],['','ʊ',.8,S],
+['e','ø',0,T],['ɘ','ɵ',.5,T],['ɤ','o',1,T],['e̞','ø̞',0,.5],['ə','',.5,.5,'ɵ̞'],['ɤ̞','o̞',1,.5],
+['ɛ','œ',0,2*T],['ɜ','ɞ',.5,2*T],['ʌ','ɔ',1,2*T],['æ','',0,5*S],['ɐ','',.5,5*S,'ɞ̞'],['a','ɶ',0,1],['ɑ','ɒ',1,1]];
+const HN=['close','near-close','close-mid','mid','open-mid','near-open','open'];
+
+let st={x:.12,h:.24,r:1}, ipa=false, G;
+const left=h=>G.l+h*G.slant, px=(x,h)=>left(h)+x*(G.r-left(h)), py=h=>G.t+h*(G.b-G.t);
+
+function chart(){
+  const w=$('map').clientWidth; if(!w)return;
+  const H=Math.round(clamp(w*.78,330,640)), k=clamp(w/1350,.24,.54), m=k*46+16;
+  G={l:m*1.35,r:w-m*1.35,t:42+k*50,b:H-k*50-8,slant:(w-2.7*m)*.42};
+  $('map').setAttribute('viewBox',`0 0 ${w} ${H}`); $('map').setAttribute('height',H);
+  const quad=(a,b,c)=>`<path d="M${px(0,a)} ${py(a)}H${G.r}V${py(b)}H${px(0,b)}Z" fill="${c}"/>`;
+  const ln=(a,b,c,d)=>`M${px(a,b)} ${py(b)}L${px(c,d)} ${py(d)}`;
+  let o=quad(0,T,'var(--band)')+quad(T,2*T,'var(--mid)')+quad(2*T,1,'var(--band)');
+  o+=`<path fill="none" stroke="var(--line)" stroke-width="1.5" d="${ln(0,0,0,1)+ln(1,0,1,1)+ln(.5,0,.5,1)+[0,T,2*T,1].map(h=>ln(0,h,1,h)).join('')}"/>`;
+  o+=['Front','Central','Back'].map((t,i)=>`<text x="${px(i/2,0)}" y="16" text-anchor="middle">${t}</text>`).join('');
+  const off=k*42+10;
+  REF.forEach(([u,v,x,h],i)=>{
+    const cx=px(x,h),cy=py(h);
+    o+=`<circle cx="${cx}" cy="${cy}" r="3" fill="var(--line)"/>`;
+    [u,v].forEach((c,r)=>{ if(!c)return;
+      const gx=cx+(r?off+k*8:-off), hw=k*42, hh=k*54;
+      o+=`<g class="ref" data-i="${i}" data-r="${r}" transform="translate(${f(gx)} ${f(cy)})"><title>${c}</title><rect x="${-hw}" y="${-hh}" width="${2*hw}" height="${2*hh}" fill="transparent"/>`+
+      (ipa?`<text text-anchor="middle" y="7" paint-order="stroke" stroke="var(--bg)" stroke-width="5">${c}</text>`
+          :`<g class="g halo2" transform="scale(${k})" stroke-width="${f(7/k)}">${symbol(x,h,r)}</g><g class="g" transform="scale(${k})" stroke-width="${f(2/k)}">${symbol(x,h,r)}</g>`)+'</g>';
+    });
+  });
+  o+=`<g id="mark" tabindex="0" role="slider" aria-label="Tongue position. Arrow keys move it." aria-valuemin="0" aria-valuemax="100"><circle class="halo" r="22" fill="var(--pop)" fill-opacity=".22"/><circle r="9" fill="var(--pop)" stroke="var(--bg)" stroke-width="2.5"/></g>`;
+  $('map').innerHTML=o; show();
+}
+
+function show(){
+  const {x,h,r}=st;
+  $('big').innerHTML=`<g stroke-width="4">${symbol(x,h,r)}</g>`;
+  [0,1].forEach(i=>$('lip-'+i).setAttribute('aria-pressed',r===i));
+  const n=h*6, i=Math.round(n), exact=Math.abs(n-i)<.03;
+  const ht=exact?HN[i]:`${HN[Math.floor(n)]} to ${HN[Math.ceil(n)]}`;
+  const pc=Math.round(x*100), xt=pc===0?'front':pc===50?'central':pc===100?'back':pc<50?`${100-pc*2}% front of central`:`${pc*2-100}% back of central`;
+  const name=q=>q[r]||r&&q[4]; // q[4]: IPA spelling with a diacritic, not drawn on the chart
+  let best,d=9;
+  for(const q of REF){ if(!name(q))continue; const e=Math.hypot((q[2]-x)*(1-.42*h),(q[3]-h)*.8); if(e<d){d=e;best=q} }
+  $('o-h').textContent=ht; $('o-x').textContent=xt;
+  $('o-t').textContent=d<.004?'Same as IPA':'Nearest IPA'; $('o-i').textContent=`[${name(best)}]`;
+  $('big').setAttribute('aria-label',`Symbol: ${ht}, ${xt}, ${r?'rounded':'unrounded'}`);
+  const m=$('mark'); if(!m)return;
+  m.setAttribute('transform',`translate(${f(px(x,h))} ${f(py(h))})`);
+  m.setAttribute('aria-valuenow',pc); m.setAttribute('aria-valuetext',`${ht}, ${xt}`);
+}
+
+let drag=null;
+const at=e=>{const b=$('map').getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+function move(e){
+  const [a,b]=at(e), h=clamp((b+drag.dy-G.t)/(G.b-G.t)), l=left(h);
+  st.h=h; st.x=clamp((a+drag.dx-l)/(G.r-l)); show();
+}
+$('map').addEventListener('pointerdown',e=>{
+  if(e.button)return;
+  const [a,b]=at(e), mx=px(st.x,st.h)-a, my=py(st.h)-b, on=Math.hypot(mx,my)<24;
+  // Grabbing the marker keeps its offset, so it doesn't jump under the finger.
+  drag={a,b,on,moved:false,dx:on?mx:0,dy:on?my:0,ref:on?null:e.target.closest('.ref')};
+  $('map').setPointerCapture(e.pointerId);
+  if(!on&&!drag.ref)move(e);
+  $('mark').focus({preventScroll:true}); e.preventDefault();
+});
+$('map').addEventListener('pointermove',e=>{
+  if(!drag)return; const [a,b]=at(e);
+  if(!drag.moved&&Math.hypot(a-drag.a,b-drag.b)<4)return;
+  drag.moved=true; move(e);
+});
+$('map').addEventListener('pointerup',()=>{
+  if(drag?.ref&&!drag.moved){const q=REF[drag.ref.dataset.i]; st={x:q[2],h:q[3],r:+drag.ref.dataset.r}; show()}
+  drag=null;
+});
+$('map').addEventListener('pointercancel',()=>drag=null);
+$('map').addEventListener('keydown',e=>{
+  const v={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key]; if(!v)return;
+  e.preventDefault(); const d=e.shiftKey?.1:.02;
+  st.x=clamp(st.x+v[0]*d); st.h=clamp(st.h+v[1]*d); show();
+});
+[0,1].forEach(i=>$('lip-'+i).addEventListener('click',()=>{st.r=i;show()}));
+const label=v=>{ipa=v;$('lab-new').setAttribute('aria-pressed',!v);$('lab-ipa').setAttribute('aria-pressed',v);chart()};
+$('lab-new').addEventListener('click',()=>label(false)); $('lab-ipa').addEventListener('click',()=>label(true));
+let timer;
+$('copy').addEventListener('click',async()=>{
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-54 -54 108 108" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${symbol(st.x,st.h,st.r)}</svg>`;
+  let ok=true; try{await navigator.clipboard.writeText(svg)}catch{ok=false}
+  $('copy').textContent=ok?'Copied':'Copying was blocked by the browser';
+  clearTimeout(timer); timer=setTimeout(()=>$('copy').textContent='Copy symbol as SVG',1600);
+});
+
+const row=a=>`<svg viewBox="-54 -54 ${a.length*108} 108" aria-hidden="true">${a.map((q,i)=>`<g transform="translate(${i*108})">${symbol(...q)}</g>`).join('')}</svg>`;
+$('parts').innerHTML=[
+ ['Base stroke: height section','An upward arc for close vowels, a straight line for mid, a downward arc for open.',[[.5,S,0],[.5,.5,0],[.5,5*S,0]]],
+ ['Stem, side to side: front to back','At the left end the tongue is fully front; at the right end, fully back.',[[0,.5,0],[.5,.5,0],[1,.5,0]]],
+ ['Stem, up and down: fine height','The higher the stem sits on the base stroke, the higher the tongue is within that section.',[[.5,0,0],[.5,S,0],[.5,T,0]]],
+ ['Small circle: rounded lips','It sits at the left end of the base stroke. No circle means unrounded.',[[1,S,0],[1,S,1]]]
+].map(([b,t,g])=>`<li>${row(g)}<b>${b}</b>${t}</li>`).join('');
+
+const ro=new ResizeObserver(()=>requestAnimationFrame(chart)); ro.observe($('map').parentElement); chart();
+}
+</script>
+</body>
+</html>
