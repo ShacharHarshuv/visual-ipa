@@ -16,7 +16,7 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.svgLib.path import parse_path
 
-NAME, VERSION = 'Mouthmap', '1.200'
+NAME, VERSION = 'Mouthmap', '1.201'
 H, SCALE, STROKE, BEARING = 50, 14, 4.8, 6.5
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 
@@ -51,8 +51,8 @@ P6 = 'M6 50L31 0L56 50'
 pair('c', 'ɟ', 56, P6, 'M0 27L28 41', (34, 29))
 add('ʔ', 40, ('manner', 'M0 5L40 45M40 5L0 45'))
 
-add('m', 33, ('place', LIP), ('manner', 'M25 50A8 8 0 1 0 17 42'))
-add('ɱ', 42, ('place', LIPTEETH), ('manner', 'M34 50A8 8 0 1 0 26 42'))
+add('m', 33, ('place', LIP), ('manner', 'M25 50A8 8 0 0 0 25 34'))
+add('ɱ', 42, ('place', LIPTEETH), ('manner', 'M34 50A8 8 0 0 0 34 34'))
 curl('n', 50, 'M50 50L0 0', 0, 0, 0, 1, 9)
 curl('ɲ', 50, 'M50 50L25 0', 25, 0, -.5, 1, 8.5)
 curl('ŋ', 50, 'M50 50V0', 50, 0, -1.15, 1, 8.5)
