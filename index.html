@@ -3,69 +3,296 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
-<title>Continuous vowel chart</title>
-<meta name="description" content="Drag a marker across the vowel space and see a phonetic symbol drawn for any vowel, not only the ones IPA has letters for.">
+<title>Mouthmap</title>
+<meta name="description" content="Mouthmap is a phonetic script whose signs draw what your mouth does. Learn it, try it, and get the free font that turns IPA into Mouthmap.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Crect x='-20' y='-20' width='40' height='40' rx='8' fill='%230b5563'/%3E%3Cpath d='M-11 4A11 11 0 0 1 11 4M0-7V13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Noto+Sans&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/Mouthmap.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a1e);--ink:light-dark(#10272d,#e8f3f4);--soft:light-dark(#50666c,#9db4b9);--line:light-dark(#8fa5aa,#55707a);--band:light-dark(#e3f3f5,#15303a);--mid:light-dark(#f3fafb,#10242b);--field:#0b5563;--pop:#ff6a3d}
+@font-face{font-family:Mouthmap;src:url(fonts/Mouthmap.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Andika;src:url(fonts/Andika-Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Andika;font-weight:700;src:url(fonts/Andika-Bold.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a1e);--ink:light-dark(#10272d,#e8f3f4);--soft:light-dark(#4b6167,#9db4b9);--line:light-dark(#8fa5aa,#55707a);--band:light-dark(#e3f3f5,#15303a);--mid:light-dark(#f3fafb,#10242b);--field:#0b5563;--deep:#083f4a;--pale:#c4e3e8;--pop:#ff6a3d;
+--manner:light-dark(#d8430f,#ff8a62);--voice:light-dark(#006fae,#63c8ff);--lips:light-dark(#b3246b,#ff8cc0)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Andika,"Noto Sans","Segoe UI",sans-serif;overflow-x:clip}
-main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);min-height:100vh}
-.chart{padding:clamp(16px,3vw,44px);display:flex;flex-direction:column;justify-content:center}
-h1{font-size:clamp(26px,3.2vw,40px);line-height:1.1;margin:0 0 6px}
-p{margin:0;color:var(--soft);max-width:62ch}
-.top{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:end;margin-bottom:12px}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Andika,"Noto Sans","Segoe UI",sans-serif;font-feature-settings:"ss13";overflow-x:clip}
+.m{font-family:Mouthmap,Andika,"Noto Sans",sans-serif;font-weight:400;font-synthesis:none}
+section,footer{padding:clamp(44px,6vw,88px) max(5vw,16px,calc(50vw - 620px))}
+h1{font-size:clamp(34px,5vw,60px);line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(27px,3.4vw,40px);line-height:1.12;margin:0 0 12px;text-wrap:balance;max-width:24ch}
+h3{font-size:20px;line-height:1.25;margin:0 0 6px}
+p{margin:0;max-width:62ch}.lead{color:var(--soft);margin-bottom:32px}
+a{color:inherit;text-underline-offset:3px}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;padding:4px 14px;border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:4px 22px;align-items:center;background:var(--deep);color:#fff;padding:0 max(5vw,16px,calc(50vw - 620px));height:52px;overflow-x:auto;white-space:nowrap}
+nav a{text-decoration:none;flex:none;padding:12px 0}nav a:hover{text-decoration:underline}nav a:first-child{font-weight:700;margin-right:auto;padding-right:16px}
+svg.s{overflow:visible;fill:none;stroke:currentColor;stroke-width:4.8;stroke-linecap:round;stroke-linejoin:round}
+.s .manner,.s .weak{stroke:var(--manner)}.s .dot{fill:var(--voice);stroke:none}.s .ring{stroke:var(--lips)}.s .line{stroke:var(--line)}
+/* first screen */
+#top{background:var(--field);color:#fff;padding-block:clamp(36px,5vw,72px)}
+#top .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px 56px;align-items:end;margin-bottom:clamp(28px,4vw,52px)}
+#top p{color:var(--pale);font-size:19px}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:6px 22px;border-radius:10px;background:var(--pop);color:#1c0c05;font-weight:700;text-decoration:none}
+.btn.alt{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.cells{display:flex;flex-wrap:wrap;gap:26px clamp(20px,3vw,44px);min-height:230px;align-items:flex-start}
+.cells div{flex:1 1 130px;max-width:270px}
+.cells .m{display:block;font-size:clamp(84px,13vw,176px);line-height:1.3;white-space:nowrap}
+.cells b,.cells i{display:block;font-style:normal}.cells i{color:var(--pale);font-size:15px;line-height:1.35}
+.cells .st{flex:0 1 80px}
+.type{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:24px}
+.type label{flex:none}
+.type input{flex:1 1 240px;max-width:420px;min-height:48px;padding:6px 14px;border:0;border-radius:10px;background:#fff;color:#10272d;font-size:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{border-radius:22px;background:#ffffff1f}.chips button:hover{background:#ffffff38}
+/* family comparison */
+.vs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(20px,5vw,72px)}
+.vs table{width:100%;border-collapse:collapse;font-size:clamp(30px,4vw,46px);text-align:center}
+.vs td{padding:10px 0;width:33%;line-height:1.25}.vs .ipa td{color:var(--soft)}.vs .m{font-size:1.4em}
+.vs caption{text-align:left;font-size:17px;padding-bottom:8px}.vs table+table{border-top:2px solid var(--line);margin-top:10px}.vs table+table caption{padding-top:12px;font-weight:700}
+.sum{display:flex;flex-wrap:wrap;gap:20px 64px;margin-top:44px}.sum p{max-width:30ch;color:var(--soft)}.sum b{display:block;font-size:clamp(40px,5vw,64px);line-height:1;color:var(--manner);margin-bottom:8px}
+/* consonant lessons */
+.band{background:var(--band)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px;margin-bottom:52px}
+.steps.six{grid-template-columns:repeat(6,minmax(0,1fr))}
+.steps .s{height:84px;max-width:100%;display:block;margin-bottom:14px}.steps p{color:var(--soft);font-size:16px}
+.dim .place{opacity:.3}
+.build{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);background:var(--bg);border-radius:18px;overflow:hidden}
+.show{background:var(--field);color:#fff;padding:32px;display:flex;flex-direction:column;justify-content:center;--manner:#ff9068;--voice:#74d3ff}
+.show .s{height:clamp(130px,17vw,200px);max-width:100%;margin:10px auto 34px;display:block}
+.show strong{font-size:24px}.show p{color:var(--pale)}
+.pick{padding:clamp(18px,3vw,36px);display:grid;gap:20px}
+fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:700;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}.opts button{border-radius:10px;background:var(--band)}
+.opts [aria-pressed=true]{background:var(--ink);color:var(--bg)}.opts button:disabled{opacity:.38;cursor:not-allowed;text-decoration:line-through}
+/* vowel chart */
+#vowels{padding-inline:0;padding-bottom:0}#vowels>.head{padding-inline:max(5vw,16px,calc(50vw - 620px))}
+.vc{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+.chart{padding:16px clamp(16px,3vw,44px) 40px max(5vw,16px,calc(50vw - 620px));display:flex;flex-direction:column;justify-content:center}
+.top{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;margin-bottom:12px}
 #map{width:100%;display:block;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}
 #map text{font-family:inherit;fill:var(--soft);font-size:14px}
-#map .ref{cursor:pointer}
-#map .ref .g{stroke:var(--ink);fill:none;stroke-linecap:round;stroke-linejoin:round}
+#map .ref{cursor:pointer}#map .ref .g{stroke:var(--ink);fill:none;stroke-linecap:round;stroke-linejoin:round}
 #map .ref .halo2,#map .ref:hover .halo2{stroke:var(--bg)}
-#map .ref text{fill:var(--ink);font:22px "Noto Sans","Segoe UI",sans-serif}#o-i{font-family:"Noto Sans","Segoe UI",sans-serif}
+#map .ref text{fill:var(--ink);font-size:22px}
 #map .ref:hover .g{stroke:var(--pop)}#map .ref:hover text{fill:var(--pop)}
-#mark{cursor:grab;outline:none}#mark:active{cursor:grabbing}
-#mark:focus-visible .halo{stroke:var(--ink);stroke-width:2}
+#mark{cursor:grab;outline:none}#mark:active{cursor:grabbing}#mark:focus-visible .halo{stroke:var(--ink);stroke-width:2}
 .glyph{background:var(--field);color:#fff;padding:clamp(16px,3vw,40px);display:flex;flex-direction:column;justify-content:center;gap:18px}
-#big{width:100%;max-width:400px;max-height:56vh;margin:auto;display:block;overflow:visible;fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round}
-.seg{display:grid;grid-template-columns:1fr 1fr;border:2px solid currentColor;border-radius:10px;overflow:hidden}
-button{font:inherit;min-height:44px;padding:4px 14px;border:0;background:none;color:inherit;cursor:pointer}
-button:focus-visible{outline:3px solid var(--pop);outline-offset:-3px}
-.seg [aria-pressed=true]{background:#fff;color:var(--field)}
-.chart .seg{color:var(--ink)}.chart .seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
-dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 18px}
-dt{color:#b9dce2}dd{margin:0;text-align:right}
+#big{width:100%;max-width:360px;max-height:46vh;margin:auto;display:block;overflow:visible;fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:2px solid currentColor;border-radius:10px;overflow:hidden}.seg button:focus-visible{outline-offset:-3px}
+.seg [aria-pressed=true]{background:#fff;color:var(--field)}.chart .seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 18px}dt{color:#b9dce2}dd{margin:0;text-align:right}
 #copy{border:2px solid #5b929d;border-radius:10px}
-#how{padding:clamp(28px,4vw,56px) clamp(16px,3vw,44px);background:var(--band)}
-h2{font-size:26px;line-height:1.15;margin:0 0 20px}
-ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
-li svg{height:64px;max-width:100%;display:block;margin-bottom:8px;fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
-li b{display:block}li{color:var(--soft)}li b{color:var(--ink)}
-@media(max-width:1000px){ul{grid-template-columns:1fr 1fr}}
-@media(max-width:700px){main{display:flex;flex-direction:column;min-height:0}.glyph{order:-1;padding-block:14px;gap:12px}#big{height:170px}dl{font-size:15px}}
+#how{background:var(--band)}
+#parts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+#parts svg{height:64px;max-width:100%;display:block;margin-bottom:10px;fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+#parts b{display:block}#parts li{color:var(--soft)}#parts li b{color:var(--ink)}
+/* whole words */
+.words{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 32px}
+.words .m{display:block;font-size:52px;line-height:1.45;white-space:nowrap}.words p{color:var(--soft);font-size:16px}
+/* tables */
+.scroll{overflow-x:auto;margin-bottom:48px}
+.ref-t{border-collapse:collapse;width:100%;min-width:880px;table-layout:fixed}
+.ref-t th{font-weight:400;text-align:left;padding:8px 10px 8px 0;vertical-align:bottom;line-height:1.3}.ref-t tbody th{width:150px;vertical-align:middle}.ref-t th small{display:block;color:var(--soft);font-size:14px}
+.ref-t thead th{text-align:center;padding-inline:4px}.ref-t thead th:first-child{width:150px}
+.ref-t td{border:1px solid var(--line);text-align:center;height:92px;color:var(--soft);line-height:1.2}
+.ref-t td .m{display:block;font-size:42px;line-height:1.3;color:var(--ink)}.ref-t td.no{background:light-dark(#c3d9dd,#2b4a55)}
+.ref-t .two{display:flex;justify-content:space-evenly}
+#vt{min-width:560px}
+/* practice */
+#practice{background:var(--field);color:#fff}#practice .lead{color:var(--pale)}
+#q{font-size:clamp(76px,12vw,150px);line-height:1.4;white-space:nowrap;display:block}
+.ans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:820px;margin:14px 0 20px}
+.ans button{min-height:56px;font-size:20px;border-radius:12px;background:#ffffff1f}.ans button:hover:enabled{background:#ffffff38}
+.ans .yes{background:#fff;color:var(--field);font-weight:700}.ans .no{text-decoration:line-through;opacity:.6}.ans button:disabled{cursor:default}
+#say{min-height:56px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+#why .cells{min-height:0;margin-top:24px}#why .cells .m{font-size:64px}
+/* font */
+.two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px clamp(28px,6vw,88px)}
+pre{overflow-x:auto;background:var(--band);padding:16px 18px;border-radius:12px;font-size:15px;line-height:1.5;margin:12px 0}
+.two-col p+p,.two-col p+h3{margin-top:14px}.two-col h3:not(:first-child){margin-top:30px}
+#marks{width:100%;border-collapse:collapse}#marks td{padding:8px 12px 8px 0;border-bottom:1px solid var(--line)}#marks .m{font-size:36px;line-height:1.7}
+footer{background:var(--deep);color:var(--pale);padding-block:32px}
+@media(max-width:1000px){.steps,.steps.six{grid-template-columns:repeat(3,minmax(0,1fr))}#parts,.words{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){#top .in,.two-col,.build{grid-template-columns:minmax(0,1fr)}.vs{gap:28px 14px}.vs table{font-size:26px}.vs caption{font-size:15px}
+.steps,.steps.six{grid-template-columns:1fr 1fr}.ans{grid-template-columns:1fr 1fr}nav{gap:18px}.words .m{font-size:42px}
+.vc{display:flex;flex-direction:column}.glyph{order:-1;padding-block:14px;gap:12px}#big{height:170px}dl{font-size:15px}.cells{min-height:0}.cells .m{font-size:78px}.cells div{flex-basis:100px}.cells .st{flex-basis:70px}}
 </style>
 </head>
 <body>
-<main>
-<section class="chart">
-  <div class="top">
-    <div><h1>Continuous vowel chart</h1><p>Drag the marker anywhere. Every point has its own symbol.</p></div>
-    <div class="seg" role="group" aria-label="Chart labels"><button id="lab-new" aria-pressed="true">New symbols</button><button id="lab-ipa" aria-pressed="false">IPA</button></div>
+<nav aria-label="Sections"><a href="#top">Mouthmap</a><a href="#consonants">Consonants</a><a href="#vowels">Vowels</a><a href="#tables">Tables</a><a href="#practice">Practice</a><a href="#font">Font</a></nav>
+
+<section id="top">
+  <div class="in">
+    <h1>An alphabet that draws your mouth</h1>
+    <div><p>In Mouthmap, a sign isn’t a code for a sound. It shows how to make it: where your tongue is, what your lips do and how the air gets out.</p>
+    <div class="go"><a class="btn" href="#consonants">Learn to read it</a><a class="btn alt" href="#font">Get the font</a></div></div>
   </div>
-  <svg id="map" aria-label="Vowel chart, front on the left, close at the top"></svg>
+  <div class="cells" id="cells" aria-live="polite"></div>
+  <div class="type"><label for="ipa">Type a word in IPA</label><input id="ipa" value="maʊ̯θ" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="chips" id="chips"></div></div>
 </section>
-<section class="glyph" aria-label="Current symbol">
-  <svg id="big" viewBox="-50 -32 100 64" role="img"></svg>
-  <div class="seg" role="group" aria-label="Lips"><button id="lip-0" aria-pressed="false">Unrounded</button><button id="lip-1" aria-pressed="true">Rounded</button></div>
-  <dl><dt>Height</dt><dd id="o-h"></dd><dt>Position</dt><dd id="o-x"></dd><dt id="o-t">Nearest IPA</dt><dd id="o-i"></dd></dl>
-  <button id="copy">Copy symbol as SVG</button>
+
+<section id="idea">
+  <h2>Sounds that are alike look alike</h2>
+  <p class="lead">[p], [b] and [m] are all made with the lips. The usual letters don’t show that. In Mouthmap they share a shape, and the same small changes work everywhere.</p>
+  <div class="vs" id="vs"></div>
+  <div class="sum"><p><b>12</b>parts make all 39 consonants: five shapes, six changes and one dot.</p><p><b>1</b>rule for vowels: the arc is your tongue. Move it, and you get a new vowel.</p><p><b>0</b>new typing systems. If you can type IPA, you can already write Mouthmap.</p></div>
 </section>
-</main>
-<section id="how">
-  <h2>How a symbol is built</h2>
-  <ul id="parts"></ul>
+
+<section id="consonants" class="band">
+  <h2>Learn the consonants</h2>
+  <p class="lead">Lips are on the left and the throat is on the right, like a face looking left. Start with where the sound is made.</p>
+  <div class="steps" id="places"></div>
+  <h3>Then change the shape to show how the air gets out</h3>
+  <p class="lead">Here on the ridge shape. The same changes work on the others.</p>
+  <div class="steps six" id="manners"></div>
+  <h3>A dot means your voice is on</h3>
+  <p class="lead">Put a hand on your throat and say “sss”, then “zzz”. The buzz is the dot. Only stops and air sounds need it: [m], [l] and [ɹ] are normally voiced anyway.</p>
+  <div class="build"><div class="show" id="show" aria-live="polite"></div><div class="pick" id="pick"></div></div>
 </section>
+
+<section id="vowels">
+  <div class="head"><h2>Every vowel has a sign, even the ones without a letter</h2>
+  <p class="lead">Vowels aren’t separate steps. Your tongue can stop anywhere, but IPA only has letters for some of those spots. Drag the marker and watch the sign follow your tongue.</p></div>
+  <div class="vc">
+  <div class="chart">
+    <div class="top"><h3>Vowel chart</h3><div class="seg" role="group" aria-label="Chart labels"><button id="lab-new" aria-pressed="true">Mouthmap</button><button id="lab-ipa" aria-pressed="false">IPA</button></div></div>
+    <svg id="map" aria-label="Vowel chart, front on the left, close at the top"></svg>
+  </div>
+  <div class="glyph" role="group" aria-label="Current vowel">
+    <svg id="big" viewBox="-50 -32 100 64" role="img"></svg>
+    <div class="seg" role="group" aria-label="Lips"><button id="lip-0" aria-pressed="false">Unrounded</button><button id="lip-1" aria-pressed="true">Rounded</button></div>
+    <dl><dt>Height</dt><dd id="o-h"></dd><dt>Position</dt><dd id="o-x"></dd><dt id="o-t">Nearest IPA</dt><dd id="o-i"></dd></dl>
+    <button id="copy">Copy symbol as SVG</button>
+  </div></div>
+</section>
+
+<section id="how"><h2>How a vowel is built</h2><p class="lead">The curve is your tongue. The upright line never means anything by itself: it’s only there so you can see where the tongue is.</p><ul id="parts"></ul></section>
+
+<section id="words">
+  <h2>Putting signs together</h2>
+  <p class="lead">Write the signs left to right. When two vowels share one syllable, the weaker one stands on a small foot.</p>
+  <div class="words" id="wl"></div>
+</section>
+
+<section id="tables" class="band">
+  <h2>All the signs</h2>
+  <p class="lead">Each cell shows the Mouthmap sign with its IPA letter below. Shaded cells are sounds IPA considers impossible to make.</p>
+  <h3>Consonants</h3><p class="lead" style="margin-bottom:12px">Looking for [j], [w], [ɥ] or [ɰ]? They’re the weak vowels [i̯], [u̯], [y̯] and [ɯ̯], so they’re drawn as vowels on a foot.</p><div class="scroll" tabindex="0" role="region" aria-label="Consonant table"><table class="ref-t" id="ct"></table></div>
+  <h3>Vowels</h3><p class="lead">In each pair, the second sign has rounded lips: the small circle on the left.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Vowel table" style="margin:0"><table class="ref-t" id="vt"></table></div>
+</section>
+
+<section id="practice">
+  <h2>Can you read it?</h2>
+  <p class="lead">These are ordinary English words, in an American accent. Say the signs out loud, then pick the word.</p>
+  <span class="m" id="q"></span>
+  <div class="ans" id="ans"></div>
+  <div id="say" aria-live="polite"></div><div id="why"></div>
+</section>
+
+<section id="font">
+  <h2>Type IPA, see Mouthmap</h2>
+  <p class="lead">Mouthmap is an ordinary font. The text underneath stays standard IPA, so you can search it, copy it and switch back at any time.</p>
+  <div class="two-col"><div>
+    <div class="go" style="margin:0 0 28px"><a class="btn" href="fonts/Mouthmap.ttf" download>Download for your computer (TTF)</a><a class="btn alt" href="fonts/Mouthmap.woff2" download>For websites (WOFF2)</a></div>
+    <h3>On your computer</h3><p>Open the TTF file and install it. Then pick Mouthmap in your font menu and type or paste IPA. If you don’t have an IPA keyboard, <a href="https://ipa.typeit.org/">TypeIt</a> is a free one that runs in the browser.</p>
+    <h3>On a website</h3><pre><code>@font-face {
+  font-family: Mouthmap;
+  src: url(Mouthmap.woff2) format("woff2");
+}
+.phonetic { font-family: Mouthmap, sans-serif; }</code></pre>
+    <h3>What it doesn’t cover yet</h3><p>Version 1.0 has 39 consonants, 28 vowels and 4 glides. It has no signs yet for retroflex, uvular, pharyngeal and click sounds, such as [ʈ], [ʁ], [ħ] and [ǃ]. They show up as normal IPA letters, so nothing goes missing.</p>
+    <p>It’s easiest to read at 20 pixels or larger.</p>
+  </div><div>
+    <h3>IPA’s own marks still work</h3><p>Mouthmap’s shapes stay clear of the marks IPA adds to letters, so you can keep using them.</p>
+    <table id="marks"><tbody></tbody></table>
+  </div></div>
+</section>
+<footer><p>Mouthmap 1.0. The drawings, the font and this page are on <a href="https://github.com/ShacharHarshuv/vowel-chart">GitHub</a>.</p></footer>
+
+<script src="signs.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i), M=t=>`<span class="m">${t}</span>`;
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// A sign drawn from its parts, so that each part can have its own colour.
+const sign=(c,cls='')=>{const g=SIGNS[c];return `<svg class="s ${cls}" viewBox="-3 -3 ${g.w+6} 56" aria-hidden="true">`+
+  [...g.p].sort((a,b)=>(a[0]=='manner')-(b[0]=='manner')).map(([r,d])=>`<path class="${r}" d="${d}"/>`).join('')+(g.dot?`<circle class="dot" cx="${g.dot[0]}" cy="${g.dot[1]}" r="4.6"/>`:'')+(g.ring?`<circle class="ring" cx="${g.ring[0]}" cy="${g.ring[1]}" r="5"/>`:'')+'</svg>'};
+
+/* ---- the sounds ---- */
+const PLACE=['Lips','Lip + teeth','Tongue + teeth','Ridge','Behind ridge','Palate','Velum','Throat'];
+const AT=['at the lips','with the lower lip on the upper teeth','with the tongue on the teeth','with the tongue on the ridge behind the teeth','with the tongue just behind the ridge','with the tongue on the palate','with the back of the tongue on the velum','in the throat'];
+const HOW=[['Stop','cross','Air stopped'],['Nasal','curl','Air through the nose'],['Fricative','short line','Air squeezed through'],['Approximant','gap','Close, but not touching'],['Lateral','nothing added','Air around the sides of the tongue'],['Tap','short second line','One quick tap'],['Trill','doubled','Trilled']];
+// rows: manner; columns: place; "plain voiced", "-" for a sound IPA considers impossible
+const TAB=['p b|||t d||c ɟ|k ɡ|ʔ','_ m|_ ɱ||_ n||_ ɲ|_ ŋ|-','ɸ β|f v|θ ð|s z|ʃ ʒ|ç ʝ|x ɣ|h ɦ','|_ ʋ||_ ɹ||||-','-|-||_ l||_ ʎ|_ ʟ|-','|_ ⱱ||_ ɾ|||-|-','_ ʙ|||_ r|||-|-'].map(r=>r.split('|').map(c=>c=='-'?c:c?c.split(' '):0));
+const EX={p:'p in “pen”',b:'b in “bad”',t:'t in “tea”',d:'d in “day”',c:'ty in Hungarian “tyúk”',ɟ:'gy in Hungarian “gyár”',k:'c in “cat”',ɡ:'g in “go”',ʔ:'the catch in the middle of “uh-oh”',m:'m in “man”',ɱ:'m in “symphony”',n:'n in “no”',ɲ:'ñ in Spanish “año”',ŋ:'ng in “sing”',ɸ:'like blowing out a candle',β:'a soft, buzzing b with the lips barely open',f:'f in “fan”',v:'v in “van”',θ:'th in “thin”',ð:'th in “this”',s:'s in “see”',z:'z in “zoo”',ʃ:'sh in “she”',ʒ:'s in “vision”',ç:'ch in German “ich”',ʝ:'y in “yes”, with a buzz',x:'ch in Scottish “loch”',ɣ:'γ in Greek “γάλα”',h:'h in “hat”',ɦ:'h in “ahead”, for many speakers',ʋ:'between v and w',ɹ:'r in “red”',l:'l in “leg”',ʎ:'gl in Italian “figlio”',ʟ:'an l made with the back of the tongue; very rare',ⱱ:'a quick flick of the lower lip; rare',ɾ:'t in American “city”',r:'rr in Spanish “perro”',ʙ:'like “brrr” with the lips'};
+const V=[['i','y','front','close'],['ɨ','ʉ','central','close'],['ɯ','u','back','close'],['ɪ','ʏ','near-front','near-close'],['','ʊ','near-back','near-close'],['e','ø','front','close-mid'],['ɘ','ɵ','central','close-mid'],['ɤ','o','back','close-mid'],['ə','','central','mid'],['ɛ','œ','front','open-mid'],['ɜ','ɞ','central','open-mid'],['ʌ','ɔ','back','open-mid'],['æ','','front','near-open'],['ɐ','','central','near-open'],['a','ɶ','front','open'],['ɑ','ɒ','back','open']];
+const HT={close:'high','near-close':'fairly high','close-mid':'above the middle',mid:'in the middle','open-mid':'below the middle','near-open':'fairly low',open:'low'};
+const BK={front:'at the front','near-front':'near the front',central:'in the centre','near-back':'near the back',back:'at the back'};
+const SAY={};
+TAB.forEach((r,m)=>r.forEach((c,p)=>{if(c&&c!='-')c.forEach((s,v)=>{if(s!='_')SAY[s]=`${HOW[m][2]} ${AT[p]}${v&&(m==0||m==2)?', voice on':''}`})}));
+SAY.h='Just air through the throat';SAY.ɦ='Air through the throat, voice on';SAY.ʔ='Air stopped in the throat';SAY.g=SAY.ɡ;
+SAY.m='Lips closed, air through the nose';SAY.p='Air stopped at the lips';SAY.b='Air stopped at the lips, voice on';
+V.forEach(([a,b,x,h])=>[a,b].forEach((c,r)=>{if(c)SAY[c]=`Tongue ${HT[h]}, ${BK[x]}${r?'; lips rounded':''}`}));
+Object.assign(SAY,{j:'A quick, weak [i]',w:'A quick, weak [u]',ɥ:'A quick, weak [y]',ɰ:'A quick, weak [ɯ]',ɚ:'[ə] with an r colour',ɝ:'[ɜ] with an r colour'});
+const MK={'\u032F':'weak, so it glides','\u0303':'through the nose too','\u0325':'voice off','\u030A':'voice off','\u0329':'forms its own syllable','ː':'long','\u032A':'on the teeth','\u031A':'not released'};
+const parts=t=>t.normalize('NFD').replace(/c\u0327/g,'ç').match(/[ˈˌ.]|(?:[^\s\p{M}]\p{M}*[\u0361\u035C]\p{M}*)?[^\s\p{M}]\p{M}*[ːˑ˞ʰʷʲˠˤⁿˡ]*/gu)||[];
+const cell=t=>{
+  if('ˈˌ.'.includes(t))return `<div class="st">${M(t)}<b>[${t}]</b><i>${t=='.'?'New syllable':t=='ˈ'?'Stress on the next syllable':'Lighter stress'}</i></div>`;
+  const k=[...t].filter(c=>!/[\p{M}ːˑ˞ʰʷʲˠˤⁿˡ]/u.test(c)); let d;
+  if(k.length>1)d=`[${k[0]}] and [${k[1]}] as one sound`; else{d=SAY[k[0]]||'Not drawn yet, so you see the IPA letter';if(SAY[k[0]])for(const c of t.slice(k[0].length))if(MK[c])d+='; '+MK[c]}
+  return `<div>${M(esc(t))}<b>[${esc(t)}]</b><i>${esc(d)}</i></div>`};
+
+/* ---- first screen ---- */
+const read=()=>{const p=parts($('ipa').value.replace(/[[\]/]/g,'')).slice(0,24);$('cells').innerHTML=p.length?p.map(cell).join(''):'<p>Type something below, or pick a word.</p>'};
+$('chips').innerHTML=[['mouth','maʊ̯θ'],['hello','həˈloʊ̯'],['cheese','t͡ʃiːz'],['vision','ˈvɪʒən'],['yes','jɛs'],['nicht (German)','nɪçt'],['bon (French)','bɔ̃'],['figlio (Italian)','ˈfiʎːo']].map(([w,i])=>`<button data-i="${i}">${w}</button>`).join('');
+$('chips').addEventListener('click',e=>{const i=e.target.dataset.i;if(i){$('ipa').value=i;read()}});
+$('ipa').addEventListener('input',read);read();
+
+/* ---- families ---- */
+$('vs').innerHTML=[['Lips','pbm'],['Tongue on the ridge','tdn'],['Back of the tongue','kɡŋ']].map(([n,s])=>{const r=f=>`<tr>${[...s].map(c=>`<td>${f(c)}</td>`).join('')}</tr>`;return `<div><table class="ipa"><caption>IPA</caption>${r(c=>c)}</table><table><caption>${n}</caption>${r(M)}</table></div>`}).join('');
+
+/* ---- consonant lessons ---- */
+const shape=(d,w=50)=>`<svg class="s" viewBox="-3 -3 ${w+6} 56" aria-hidden="true"><path d="${d}"/></svg>`;
+$('places').innerHTML=[['M25 0L0 25L25 50','Lips','Two lips closing at the front.',25],['M13.4 0A30 30 0 0 0 13.4 50','Teeth','A curved wall. It joins the lips for [f] and the tongue for [θ].',14],['M0 50V0L50 50','Ridge','The tongue goes up at the front, just behind the teeth.'],['M0 50L25 0L50 50','Palate','The tongue goes up in the middle.'],['M50 50V0L0 50','Velum','The tongue goes up at the back.']].map(([d,n,t,w])=>`<div>${shape(d,w)}<h3>${n}</h3><p>${t}</p></div>`).join('');
+$('manners').innerHTML=[['t','Cross','The air is stopped.'],['n','Curl','The air goes through the nose.'],['s','Short line','The air squeezes through and hisses.'],['ɹ','Gap','The tongue comes close but doesn’t touch.'],['ɾ','Short second line','The tongue taps once.'],['r','Doubled','The tongue trills.']].map(([c,n,t])=>`<div>${sign(c,'dim')}<h3>${n} [${c}]</h3><p>${t}</p></div>`).join('');
+let b={p:3,m:2,v:1};
+const btn=(k,i,t,on,off)=>`<button data-k="${k}" data-i="${i}" aria-pressed="${on}"${off?' disabled':''}>${t}</button>`;
+const has=(m,p)=>TAB[m][p]&&TAB[m][p]!='-';
+const build=focus=>{
+  if(!has(b.m,b.p))b.m=[2,0,1,3,4,5,6].find(m=>has(m,b.p));
+  const c=TAB[b.m][b.p], both=c.length>1&&c[0]!='_', s=both?c[b.v]:c.find(x=>x!='_');
+  $('show').innerHTML=sign(s)+`<strong>[${s}]</strong><p>${EX[s]}</p><p>${SAY[s]}.</p>`;
+  $('pick').innerHTML=`<fieldset><legend>Where</legend><div class="opts">${PLACE.map((t,i)=>btn('p',i,t,i==b.p)).join('')}</div></fieldset><fieldset><legend>How</legend><div class="opts">${HOW.map((t,i)=>btn('m',i,`${t[0]}: ${t[1]}`,i==b.m,!has(i,b.p))).join('')}</div></fieldset><fieldset><legend>Voice</legend><div class="opts">${both?btn('v',0,'Off',!b.v)+btn('v',1,'On: dot',!!b.v):`<p>${s=='ʔ'?'The throat is shut, so there’s no voice to turn on.':'Normally voiced, so it doesn’t need a dot.'}</p>`}</div></fieldset>`;
+  if(focus)$('pick').querySelector(focus)?.focus({preventScroll:true})};
+$('pick').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;b[t.dataset.k]=+t.dataset.i;build(`[data-k="${t.dataset.k}"][data-i="${t.dataset.i}"]`)});build();
+
+/* ---- words ---- */
+$('wl').innerHTML=[['maɪ̯','my','[a] slides up to a weak [ɪ].'],['naʊ̯','now','[a] slides to a weak [ʊ], and the lips round.'],['jɛs','yes','y is only a weak [i], so it’s drawn as one.'],['wi','we','And w is a weak [u].'],['t͡ʃɪn','chin','An arc on top joins two signs into one sound.'],['ˈhæpi','happy','The small line marks the stressed syllable.'],['naˈif','naïf (French)','No foot on either vowel, so it’s two syllables.'],['kæt','cat','And sometimes it’s just three signs in a row.']].map(([i,w,t])=>`<div>${M(i)}<h3>${w} [${i}]</h3><p>${t}</p></div>`).join('');
+
+/* ---- tables ---- */
+const one=c=>`<div>${M(c)}${c}</div>`, td=a=>a=='-'?'<td class="no"></td>':`<td>${a?`<div class="two">${a.filter(c=>c&&c!='_').map(one).join('')}</div>`:''}</td>`;
+$('ct').innerHTML=`<thead><tr><th></th>${PLACE.map(p=>`<th scope="col">${p}</th>`).join('')}</tr></thead><tbody>${TAB.map((r,m)=>`<tr><th scope="row">${HOW[m][0]}<small>${HOW[m][1]}</small></th>${r.map(td).join('')}</tr>`).join('')}</tbody>`;
+const col=x=>x.includes('front')?0:x.includes('back')?2:1;
+$('vt').innerHTML=`<thead><tr><th></th><th scope="col">Front</th><th scope="col">Central</th><th scope="col">Back</th></tr></thead><tbody>${Object.keys(HT).map(h=>`<tr><th scope="row">${h[0].toUpperCase()+h.slice(1)}<small>tongue ${HT[h]}</small></th>${[0,1,2].map(i=>td(V.find(v=>v[3]==h&&col(v[2])==i)?.slice(0,2)||0)).join('')}</tr>`).join('')}</tbody>`;
+$('marks').tBodies[0].innerHTML=[['n̥','Voice off'],['ã','Through the nose'],['n̩','Forms its own syllable'],['t̪','Tongue on the teeth'],['e̞','Tongue a little lower'],['iː','Long'],['á à â','Tones'],['d͡ʒ','Two signs, one sound']].map(([i,t])=>`<tr><td>${M(i)}</td><td>[${i}]</td><td>${t}</td></tr>`).join('');
+
+/* ---- practice ---- */
+const Q=[['moon','mun','noon','mean','mood'],['sheep','ʃip','ship','cheap','sheet'],['ship','ʃɪp','sheep','chip','shop'],['cake','keɪ̯k','kick','take','cook'],['seven','ˈsɛvən','season','heaven','selfish'],['time','taɪ̯m','team','dime','tame'],['house','haʊ̯s','how','horse','hose'],['yes','jɛs','guess','use','yet'],['book','bʊk','back','boot','cook'],['thing','θɪŋ','thin','sing','think'],['that','ðæt','bat','than','hat'],['nose','noʊ̯z','news','knees','noise'],['red','ɹɛd','led','rid','bed'],['light','laɪ̯t','late','right','lied'],['jump','d͡ʒʌmp','chump','dump','jam'],['green','ɡɹin','grin','clean','cream'],['snow','snoʊ̯','slow','now','snore'],['window','ˈwɪndoʊ̯','winter','widow','wind'],['dish','dɪʃ','ditch','dig','wish'],['vision','ˈvɪʒən','fishing','version','visit'],['boy','bɔɪ̯','buy','bow','toy'],['happy','ˈhæpi','hippie','puppy','heavy'],['cheese','t͡ʃiz','jeans','keys','chess'],['zoo','zu','sue','do','shoe']];
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let deck=[Q[0],...mix(Q.slice(1))], n=0, right=0, seen=0;
+const ask=()=>{const q=deck[n%deck.length];$('q').textContent=q[1];$('why').innerHTML='';$('say').innerHTML=seen?`<span>${right} of ${seen} right</span>`:'';
+  $('ans').innerHTML=mix([q[0],...q.slice(2)]).map(w=>`<button>${w}</button>`).join('')};
+$('ans').addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.disabled)return;const q=deck[n%deck.length],ok=t.textContent==q[0];seen++;right+=ok;
+  for(const x of $('ans').children){x.disabled=true;if(x.textContent==q[0])x.className='yes';else if(x==t)x.className='no'}
+  $('say').innerHTML=`<span>${ok?'Yes!':'Not quite.'} It’s “${q[0]}” [${q[1]}]. ${right} of ${seen} right.</span><button class="btn" id="next">Next word</button>`;
+  $('why').innerHTML=`<div class="cells">${parts(q[1]).map(cell).join('')}</div>`;$('next').focus({preventScroll:true})});
+$('say').addEventListener('click',e=>{if(e.target.id=='next'){n++;if(n%deck.length==0)deck=mix(Q);ask();$('ans').firstChild.focus({preventScroll:true})}});ask();
+}
+</script>
 <script>
 {
 const $=i=>document.getElementById(i), f=n=>+n.toFixed(2), clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
@@ -189,9 +416,9 @@ $('copy').addEventListener('click',async()=>{
 
 const row=a=>`<svg viewBox="-30 -30 ${a.length*60} 60" aria-hidden="true">${a.map((q,i)=>`<g transform="translate(${i*60})">${symbol(...q)}</g>`).join('')}</svg>`;
 $('parts').innerHTML=[
- ['Shape of the base stroke: height section','An upward arc for close vowels, a straight line for mid, a downward arc for open.',[[.5,S,0],[.5,.5,0],[.5,5*S,0]]],
- ['Base stroke, side to side: front to back','The base stroke is the tongue and the upright line is a fixed reference. Left of the line is front, right of it is back.',[[0,.5,0],[.5,.5,0],[1,.5,0]]],
- ['Base stroke, up and down: fine height','The higher it sits on the line, the higher the tongue is within that section.',[[.5,0,0],[.5,S,0],[.5,T,0]]],
+ ['Shape of the curve: high, middle or low','It bends up when the tongue is high, bends down when it’s low, and is straight in the middle.',[[.5,S,0],[.5,.5,0],[.5,5*S,0]]],
+ ['Side to side: front to back','Left of the line means the tongue is at the front, by the lips. Right of it means the back.',[[0,.5,0],[.5,.5,0],[1,.5,0]]],
+ ['Up and down: exact height','The higher the curve sits on the line, the higher the tongue is within that group.',[[.5,0,0],[.5,S,0],[.5,T,0]]],
  ['Small circle: rounded lips','It is always on the left, where the lips are. No circle means unrounded.',[[1,S,0],[1,S,1]]]
 ].map(([b,t,g])=>`<li>${row(g)}<b>${b}</b>${t}</li>`).join('');
 
