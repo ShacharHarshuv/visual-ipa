@@ -204,14 +204,14 @@ footer{background:var(--deep);color:var(--pale);padding-block:32px}
   src: url(Mouthmap.woff2) format("woff2");
 }
 .phonetic { font-family: Mouthmap, sans-serif; }</code></pre>
-    <h3>What it doesn’t cover yet</h3><p>Version 1.0 has 39 consonants, 28 vowels and 4 glides. It has no signs yet for retroflex, uvular, pharyngeal and click sounds, such as [ʈ], [ʁ], [ħ] and [ǃ]. They show up as normal IPA letters, so nothing goes missing.</p>
+    <h3>What it doesn’t cover yet</h3><p>Version 1.1 has 39 consonants, 28 vowels and 4 glides. It has no signs yet for retroflex, uvular, pharyngeal and click sounds, such as [ʈ], [ʁ], [ħ] and [ǃ]. They show up as normal IPA letters, so nothing goes missing.</p>
     <p>It’s easiest to read at 20 pixels or larger.</p>
   </div><div>
-    <h3>IPA’s own marks still work</h3><p>Mouthmap’s shapes stay clear of the marks IPA adds to letters, so you can keep using them.</p>
+    <h3>IPA’s own marks still work</h3><p>Mouthmap’s shapes stay clear of the marks IPA adds to letters, so you can keep using them. Stress is the exception: you type IPA’s [ˈ] before the syllable, and the font shows it as a dot over the vowel.</p>
     <table id="marks"><tbody></tbody></table>
   </div></div>
 </section>
-<footer><p>Mouthmap 1.0. The drawings, the font and this page are on <a href="https://github.com/ShacharHarshuv/vowel-chart">GitHub</a>.</p></footer>
+<footer><p>Mouthmap 1.1. The drawings, the font and this page are on <a href="https://github.com/ShacharHarshuv/vowel-chart">GitHub</a>.</p></footer>
 
 <script src="signs.js"></script>
 <script>
@@ -239,12 +239,16 @@ SAY.m='Lips closed, air through the nose';SAY.p='Air stopped at the lips';SAY.b=
 V.forEach(([a,b,x,h])=>[a,b].forEach((c,r)=>{if(c)SAY[c]=`Tongue ${HT[h]}, ${BK[x]}${r?'; lips rounded':''}`}));
 Object.assign(SAY,{j:'A quick, weak [i]',w:'A quick, weak [u]',ɥ:'A quick, weak [y]',ɰ:'A quick, weak [ɯ]',ɚ:'[ə] with an r colour',ɝ:'[ɜ] with an r colour'});
 const MK={'\u032F':'weak, so it glides','\u0303':'through the nose too','\u0325':'voice off','\u030A':'voice off','\u0329':'forms its own syllable','ː':'long','\u032A':'on the teeth','\u031A':'not released'};
-const parts=t=>t.normalize('NFD').replace(/c\u0327/g,'ç').match(/[ˈˌ.]|(?:[^\s\p{M}]\p{M}*[\u0361\u035C]\p{M}*)?[^\s\p{M}]\p{M}*[ːˑ˞ʰʷʲˠˤⁿˡ]*/gu)||[];
-const cell=t=>{
-  if('ˈˌ.'.includes(t))return `<div class="st">${M(t)}<b>[${t}]</b><i>${t=='.'?'New syllable':t=='ˈ'?'Stress on the next syllable':'Lighter stress'}</i></div>`;
+const split=t=>t.normalize('NFD').replace(/c\u0327/g,'ç').match(/[ˈˌ.]|(?:[^\s\p{M}]\p{M}*[\u0361\u035C]\p{M}*)?[^\s\p{M}]\p{M}*[ːˑ˞ʰʷʲˠˤⁿˡ]*/gu)||[];
+// The font puts stress on the vowel, so its cell gets it too: the first full vowel after the mark.
+const parts=t=>{const o=[];let on=false;for(const c of split(t)){if(c=='ˈ'||c=='ˌ'){on=c=='ˈ';continue}
+  const core=/^[iyɨʉɯuɪʏʊeøɘɵɤoəɛœɜɞʌɔæɐaɶɑɒɚɝ]/.test(c)&&!c.includes('\u032F')||c.includes('\u0329');o.push(on&&core?'ˈ'+c:c);if(core)on=false}return o};
+const cell=t=>{const hit=t[0]=='ˈ'&&t.length>1, shown=t;if(hit)t=t.slice(1);
+  if(t=='.')return `<div class="st">${M(t)}<b>[.]</b><i>New syllable</i></div>`;
   const k=[...t].filter(c=>!/[\p{M}ːˑ˞ʰʷʲˠˤⁿˡ]/u.test(c)); let d;
   if(k.length>1)d=`[${k[0]}] and [${k[1]}] as one sound`; else{d=SAY[k[0]]||'Not drawn yet, so you see the IPA letter';if(SAY[k[0]])for(const c of t.slice(k[0].length))if(MK[c])d+='; '+MK[c]}
-  return `<div>${M(esc(t))}<b>[${esc(t)}]</b><i>${esc(d)}</i></div>`};
+  if(hit)d+='; stressed';
+  return `<div>${M(esc(shown))}<b>[${esc(t)}]</b><i>${esc(d)}</i></div>`};
 
 /* ---- first screen ---- */
 const read=()=>{const p=parts($('ipa').value.replace(/[[\]/]/g,'')).slice(0,24);$('cells').innerHTML=p.length?p.map(cell).join(''):'<p>Type something below, or pick a word.</p>'};
@@ -271,7 +275,7 @@ const build=focus=>{
 $('pick').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;b[t.dataset.k]=+t.dataset.i;build(`[data-k="${t.dataset.k}"][data-i="${t.dataset.i}"]`)});build();
 
 /* ---- words ---- */
-$('wl').innerHTML=[['maɪ̯','my','[a] slides up to a weak [ɪ].'],['naʊ̯','now','[a] slides to a weak [ʊ], and the lips round.'],['jɛs','yes','y is only a weak [i], so it’s drawn as one.'],['wi','we','And w is a weak [u].'],['t͡ʃɪn','chin','An arc on top joins two signs into one sound.'],['ˈhæpi','happy','The small line marks the stressed syllable.'],['naˈif','naïf (French)','No foot on either vowel, so it’s two syllables.'],['kæt','cat','And sometimes it’s just three signs in a row.']].map(([i,w,t])=>`<div>${M(i)}<h3>${w} [${i}]</h3><p>${t}</p></div>`).join('');
+$('wl').innerHTML=[['maɪ̯','my','[a] slides up to a weak [ɪ].'],['naʊ̯','now','[a] slides to a weak [ʊ], and the lips round.'],['jɛs','yes','y is only a weak [i], so it’s drawn as one.'],['wi','we','And w is a weak [u].'],['t͡ʃɪn','chin','An arc on top joins two signs into one sound.'],['ˈhæpi','happy','A dot over a vowel marks the stress.'],['naˈif','naïf (French)','No foot on either vowel, so it’s two syllables.'],['kæt','cat','And sometimes it’s just three signs in a row.']].map(([i,w,t])=>`<div>${M(i)}<h3>${w} [${i}]</h3><p>${t}</p></div>`).join('');
 
 /* ---- tables ---- */
 const one=c=>`<div>${M(c)}${c}</div>`, td=a=>a=='-'?'<td class="no"></td>':`<td>${a?`<div class="two">${a.filter(c=>c&&c!='_').map(one).join('')}</div>`:''}</td>`;
