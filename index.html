@@ -56,7 +56,7 @@ li b{display:block}li{color:var(--soft)}li b{color:var(--ink)}
   <svg id="map" aria-label="Vowel chart, front on the left, close at the top"></svg>
 </section>
 <section class="glyph" aria-label="Current symbol">
-  <svg id="big" viewBox="-46 -43 86 86" role="img"></svg>
+  <svg id="big" viewBox="-50 -32 100 64" role="img"></svg>
   <div class="seg" role="group" aria-label="Lips"><button id="lip-0" aria-pressed="false">Unrounded</button><button id="lip-1" aria-pressed="true">Rounded</button></div>
   <dl><dt>Height</dt><dd id="o-h"></dd><dt>Position</dt><dd id="o-x"></dd><dt id="o-t">Nearest IPA</dt><dd id="o-i"></dd></dl>
   <button id="copy">Copy symbol as SVG</button>
@@ -71,14 +71,16 @@ li b{display:block}li{color:var(--soft)}li b{color:var(--ink)}
 const $=i=>document.getElementById(i), f=n=>+n.toFixed(2), clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 
 /* The script. x: 0 front … 1 back. h: 0 close … 1 open.
+   The base stroke is the tongue; the upright line (stem) is only a reference for it.
    Every sign is exactly TALL high and centred on 0,0; the stem stretches to fill it. */
-const R=20, D=13, LOOP=5.5, TALL=75, E=1e-6;
+const R=18, D=12, LOOP=5, TALL=50, E=1e-6;
+const stemX=x=>(1-2*x)*R; // front: base stroke left of the stem, back: right of it
 const CURVE=(R*R+D*D)/(2*D); // radius of an arc 2R wide and D deep
 function symbol(x,h,round){
   // Close…close-mid is the upper arc, open-mid…open the lower arc, the line is between them.
   const part=h<=1/3+E?-1:h>=2/3-E?1:0;
   const s=clamp((h-(part+1)/3)*3);            // 0 at the top of the section, 1 at the bottom
-  const X=(x*2-1)*R;
+  const X=stemX(x);
   const Y=part*(Math.sqrt(CURVE*CURVE-X*X)-CURVE+D); // where the stem meets the base stroke; its ends are at 0
   // Higher tongue, higher base stroke: s of the stem is above it and 1-s below.
   const top=L=>Math.min(Y-L*s,part<0?-D:0,round?-LOOP:0), bottom=L=>Math.max(Y+L*(1-s),part>0?D:0,round?LOOP:0);
@@ -102,20 +104,20 @@ const left=h=>G.l+h*G.slant, px=(x,h)=>left(h)+x*(G.r-left(h)), py=h=>G.t+h*(G.b
 
 function chart(){
   const w=$('map').clientWidth; if(!w)return;
-  const H=Math.round(clamp(w*.78,330,640)), k=clamp(w/950,.42,.76), m=k*38+14;
-  G={l:m*1.35,r:w-m*1.35,t:28+k*38,b:H-k*38-6,slant:(w-2.7*m)*.42};
+  const H=Math.round(clamp(w*.78,330,640)), k=clamp(w/900,.48,.95), m=k*32+14;
+  G={l:m*1.35,r:w-m*1.35,t:28+k*28,b:H-k*28-6,slant:(w-2.7*m)*.42};
   $('map').setAttribute('viewBox',`0 0 ${w} ${H}`); $('map').setAttribute('height',H);
   const quad=(a,b,c)=>`<path d="M${px(0,a)} ${py(a)}H${G.r}V${py(b)}H${px(0,b)}Z" fill="${c}"/>`;
   const ln=(a,b,c,d)=>`M${px(a,b)} ${py(b)}L${px(c,d)} ${py(d)}`;
   let o=quad(0,T,'var(--band)')+quad(T,2*T,'var(--mid)')+quad(2*T,1,'var(--band)');
   o+=`<path fill="none" stroke="var(--line)" stroke-width="1.5" d="${ln(0,0,0,1)+ln(1,0,1,1)+ln(.5,0,.5,1)+[0,T,2*T,1].map(h=>ln(0,h,1,h)).join('')}"/>`;
   o+=['Front','Central','Back'].map((t,i)=>`<text x="${px(i/2,0)}" y="16" text-anchor="middle">${t}</text>`).join('');
-  const off=k*20+9;
+  const off=k*18+9;
   REF.forEach(([u,v,x,h],i)=>{
     const cx=px(x,h),cy=py(h);
     o+=`<circle cx="${cx}" cy="${cy}" r="3" fill="var(--line)"/>`;
     [u,v].forEach((c,r)=>{ if(!c)return;
-      const gx=cx+(r?off+k*11:-off), hw=k*20+8, hh=k*40;
+      const gx=cx+(r?off+k*10:-off), hw=k*18+8, hh=k*28;
       o+=`<g class="ref" data-i="${i}" data-r="${r}" transform="translate(${f(gx)} ${f(cy)})"><title>${c}</title><rect x="${-hw}" y="${-hh}" width="${2*hw}" height="${2*hh}" fill="transparent"/>`+
       (ipa?`<text text-anchor="middle" y="7" paint-order="stroke" stroke="var(--bg)" stroke-width="5">${c}</text>`
           :`<g class="g halo2" transform="scale(${k})" stroke-width="${f(7/k)}">${symbol(x,h,r)}</g><g class="g" transform="scale(${k})" stroke-width="${f(2/k)}">${symbol(x,h,r)}</g>`)+'</g>';
@@ -127,7 +129,8 @@ function chart(){
 
 function show(){
   const {x,h,r}=st;
-  $('big').innerHTML=`<g stroke-width="4">${symbol(x,h,r)}</g>`;
+  // Shifted so that the stem stays still and the tongue moves.
+  $('big').innerHTML=`<g stroke-width="4" transform="translate(${f(-stemX(x))})">${symbol(x,h,r)}</g>`;
   [0,1].forEach(i=>$('lip-'+i).setAttribute('aria-pressed',r===i));
   const n=h*6, i=Math.round(n), exact=Math.abs(n-i)<.03;
   const ht=exact?HN[i]:`${HN[Math.floor(n)]} to ${HN[Math.ceil(n)]}`;
@@ -178,18 +181,18 @@ const label=v=>{ipa=v;$('lab-new').setAttribute('aria-pressed',!v);$('lab-ipa').
 $('lab-new').addEventListener('click',()=>label(false)); $('lab-ipa').addEventListener('click',()=>label(true));
 let timer;
 $('copy').addEventListener('click',async()=>{
-  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-46 -43 86 86" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${symbol(st.x,st.h,st.r)}</svg>`;
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-37 -32 64 64" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${symbol(st.x,st.h,st.r)}</svg>`;
   let ok=true; try{await navigator.clipboard.writeText(svg)}catch{ok=false}
   $('copy').textContent=ok?'Copied':'Copying was blocked by the browser';
   clearTimeout(timer); timer=setTimeout(()=>$('copy').textContent='Copy symbol as SVG',1600);
 });
 
-const row=a=>`<svg viewBox="-36 -42 ${a.length*72} 84" aria-hidden="true">${a.map((q,i)=>`<g transform="translate(${i*72})">${symbol(...q)}</g>`).join('')}</svg>`;
+const row=a=>`<svg viewBox="-30 -30 ${a.length*60} 60" aria-hidden="true">${a.map((q,i)=>`<g transform="translate(${i*60})">${symbol(...q)}</g>`).join('')}</svg>`;
 $('parts').innerHTML=[
- ['Base stroke: height section','An upward arc for close vowels, a straight line for mid, a downward arc for open.',[[.5,S,0],[.5,.5,0],[.5,5*S,0]]],
- ['Stem, side to side: front to back','At the left end the tongue is fully front; at the right end, fully back.',[[0,.5,0],[.5,.5,0],[1,.5,0]]],
- ['Base stroke, up and down: fine height','The higher it sits on the stem, the higher the tongue is within that section.',[[.5,0,0],[.5,S,0],[.5,T,0]]],
- ['Small circle: rounded lips','It sits at the left end of the base stroke. No circle means unrounded.',[[1,S,0],[1,S,1]]]
+ ['Shape of the base stroke: height section','An upward arc for close vowels, a straight line for mid, a downward arc for open.',[[.5,S,0],[.5,.5,0],[.5,5*S,0]]],
+ ['Base stroke, side to side: front to back','The base stroke is the tongue and the upright line is a fixed reference. Left of the line is front, right of it is back.',[[0,.5,0],[.5,.5,0],[1,.5,0]]],
+ ['Base stroke, up and down: fine height','The higher it sits on the line, the higher the tongue is within that section.',[[.5,0,0],[.5,S,0],[.5,T,0]]],
+ ['Small circle: rounded lips','It is always on the left, where the lips are. No circle means unrounded.',[[1,S,0],[1,S,1]]]
 ].map(([b,t,g])=>`<li>${row(g)}<b>${b}</b>${t}</li>`).join('');
 
 const ro=new ResizeObserver(()=>requestAnimationFrame(chart)); ro.observe($('map').parentElement); chart();
