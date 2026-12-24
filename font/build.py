@@ -16,14 +16,15 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.svgLib.path import parse_path
 
-NAME, VERSION = 'Mouthmap', '1.100'
+NAME, VERSION = 'Mouthmap', '1.200'
 H, SCALE, STROKE, BEARING = 50, 14, 4.8, 6.5
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 
 # ---------------------------------------------------------------- consonants
-LIP, RIDGE, PALATE, VELUM = 'M25 0L0 25L25 50', 'M0 50V0L50 50', 'M0 50L25 0L50 50', 'M50 50V0L0 50'
-TEETH, TEETH_LONG = 'M13.4 0A30 30 0 0 0 13.4 50', 'M13.4 0A30 30 0 0 0 4.02 40'
-LIPTEETH = TEETH_LONG + 'M0 25L25 50'
+LIP, RIDGE, PALATE, VELUM = 'M25 0A25 25 0 0 0 25 50', 'M0 50V0L50 50', 'M0 50L25 0L50 50', 'M50 50V0L0 50'
+TEETH = 'M25 0L0 25L25 50'
+OVER = 'M34 0L0 34'                 # upper teeth, reaching over the lower lip
+LIPTEETH = OVER + 'M9 25A25 25 0 0 0 34 50'
 
 signs = {}
 
@@ -43,37 +44,37 @@ def curl(ch, w, start, x, y, u, v, r):
     add(ch, w, ('place', f'{start}L{p:.3f} {q:.3f}'),
         ('manner', f'M{p:.3f} {q:.3f}A{r} {r} 0 {int(u < 0)} 0 {p + v * r + r:.3f} {H - r}'))
 
-pair('p', 'b', 25, LIP, 'M25 32L7 50', (15, 24))
+pair('p', 'b', 25, LIP, 'M16 34L0 50', (16, 23))
 pair('t', 'd', 50, RIDGE, 'M50 24L24 50', (10.5, 30))
 pair('k', 'ɡ', 50, VELUM, 'M0 24L26 50', (39.5, 30))
 P6 = 'M6 50L31 0L56 50'
 pair('c', 'ɟ', 56, P6, 'M0 27L28 41', (34, 29))
 add('ʔ', 40, ('manner', 'M0 5L40 45M40 5L0 45'))
 
-curl('m', 33, 'M25 0L0 25', 0, 25, 1, 1, 7)
-curl('ɱ', 33, TEETH_LONG + 'M0 25', 0, 25, 1, 1, 7)
+add('m', 33, ('place', LIP), ('manner', 'M25 50A8 8 0 1 0 17 42'))
+add('ɱ', 42, ('place', LIPTEETH), ('manner', 'M34 50A8 8 0 1 0 26 42'))
 curl('n', 50, 'M50 50L0 0', 0, 0, 0, 1, 9)
 curl('ɲ', 50, 'M50 50L25 0', 25, 0, -.5, 1, 8.5)
 curl('ŋ', 50, 'M50 50V0', 50, 0, -1.15, 1, 8.5)
 
-pair('ɸ', 'β', 25, LIP, 'M0 25H25', (25, 13))
-pair('f', 'v', 25, LIPTEETH, 'M0 25H25', (17, 14))
-pair('θ', 'ð', 36, 'M28 0A30 30 0 0 0 28 50', 'M4 25H36', (30, 14))
+pair('ɸ', 'β', 25, LIP, 'M0 25H25', (23, 13.5))
+pair('f', 'v', 34, LIPTEETH, 'M9 25H34', (34, 14.5))
+pair('θ', 'ð', 35, 'M35 0L10 25L35 50', 'M0 25H35', (35, 14.5))
 pair('s', 'z', 50, RIDGE, 'M0 0H33', (10.5, 31))
-pair('ʃ', 'ʒ', 25, TEETH, 'M0 25H25', (17, 14))
+pair('ʃ', 'ʒ', 25, TEETH, 'M0 25H25', (25, 14.5))
 pair('ç', 'ʝ', 50, PALATE, 'M8 20H42', (25, 34))
 pair('x', 'ɣ', 50, VELUM, 'M50 0H17', (39.5, 31))
 pair('h', 'ɦ', 42, '', 'M0 25H42', (21, 12))
 
-add('ʋ', 25, ('place', TEETH_LONG + 'M12.5 37.5L25 50'))
+add('ʋ', 34, ('place', OVER + 'M13.8 39.7A25 25 0 0 0 34 50'))
 add('ɹ', 50, ('place', 'M0 50V0M10.5 10.5L50 50'))
 add('l', 50, ('place', RIDGE))
 add('ʎ', 50, ('place', PALATE))
 add('ʟ', 50, ('place', VELUM))
-add('ⱱ', 25, ('place', LIPTEETH), ('manner', 'M3 14L16 27'))
+add('ⱱ', 34, ('place', LIPTEETH), ('manner', 'M20 25A14 14 0 0 0 34 39'))
 add('ɾ', 50, ('place', RIDGE), ('manner', 'M0 14L15 29'))
 add('r', 50, ('place', RIDGE), ('manner', 'M0 14L36 50'))
-add('ʙ', 38, ('place', LIP), ('manner', 'M38 0L13 25L38 50'))
+add('ʙ', 25, ('place', LIP), ('manner', 'M25 11A14 14 0 0 0 25 39'))
 
 LEFT_UPRIGHT, RIGHT_UPRIGHT = set('tdnszɹlɾr'), set('kɡŋxɣʟ')
 

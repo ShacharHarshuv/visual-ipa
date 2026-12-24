@@ -204,14 +204,14 @@ footer{background:var(--deep);color:var(--pale);padding-block:32px}
   src: url(Mouthmap.woff2) format("woff2");
 }
 .phonetic { font-family: Mouthmap, sans-serif; }</code></pre>
-    <h3>What it doesn’t cover yet</h3><p>Version 1.1 has 39 consonants, 28 vowels and 4 glides. It has no signs yet for retroflex, uvular, pharyngeal and click sounds, such as [ʈ], [ʁ], [ħ] and [ǃ]. They show up as normal IPA letters, so nothing goes missing.</p>
+    <h3>What it doesn’t cover yet</h3><p>Version 1.2 has 39 consonants, 28 vowels and 4 glides. It has no signs yet for retroflex, uvular, pharyngeal and click sounds, such as [ʈ], [ʁ], [ħ] and [ǃ]. They show up as normal IPA letters, so nothing goes missing.</p>
     <p>It’s easiest to read at 20 pixels or larger.</p>
   </div><div>
     <h3>IPA’s own marks still work</h3><p>Mouthmap’s shapes stay clear of the marks IPA adds to letters, so you can keep using them. Stress is the exception: you type IPA’s [ˈ] before the syllable, and the font shows it as a dot over the vowel.</p>
     <table id="marks"><tbody></tbody></table>
   </div></div>
 </section>
-<footer><p>Mouthmap 1.1. The drawings, the font and this page are on <a href="https://github.com/ShacharHarshuv/vowel-chart">GitHub</a>.</p></footer>
+<footer><p>Mouthmap 1.2. The drawings, the font and this page are on <a href="https://github.com/ShacharHarshuv/vowel-chart">GitHub</a>.</p></footer>
 
 <script src="signs.js"></script>
 <script>
@@ -261,7 +261,7 @@ $('vs').innerHTML=[['Lips','pbm'],['Tongue on the ridge','tdn'],['Back of the to
 
 /* ---- consonant lessons ---- */
 const shape=(d,w=50)=>`<svg class="s" viewBox="-3 -3 ${w+6} 56" aria-hidden="true"><path d="${d}"/></svg>`;
-$('places').innerHTML=[['M25 0L0 25L25 50','Lips','Two lips closing at the front.',25],['M13.4 0A30 30 0 0 0 13.4 50','Teeth','A curved wall. It joins the lips for [f] and the tongue for [θ].',14],['M0 50V0L50 50','Ridge','The tongue goes up at the front, just behind the teeth.'],['M0 50L25 0L50 50','Palate','The tongue goes up in the middle.'],['M50 50V0L0 50','Velum','The tongue goes up at the back.']].map(([d,n,t,w])=>`<div>${shape(d,w)}<h3>${n}</h3><p>${t}</p></div>`).join('');
+$('places').innerHTML=[['M25 0A25 25 0 0 0 25 50','Lips','Soft and round.',25],['M25 0L0 25L25 50','Teeth','Hard and sharp. In [f], the upper teeth reach over the lower lip.',25],['M0 50V0L50 50','Ridge','The tongue goes up at the front, just behind the teeth.'],['M0 50L25 0L50 50','Palate','The tongue goes up in the middle.'],['M50 50V0L0 50','Velum','The tongue goes up at the back.']].map(([d,n,t,w])=>`<div>${shape(d,w)}<h3>${n}</h3><p>${t}</p></div>`).join('');
 $('manners').innerHTML=[['t','Cross','The air is stopped.'],['n','Curl','The air goes through the nose.'],['s','Short line','The air squeezes through and hisses.'],['ɹ','Gap','The tongue comes close but doesn’t touch.'],['ɾ','Short second line','The tongue taps once.'],['r','Doubled','The tongue trills.']].map(([c,n,t])=>`<div>${sign(c,'dim')}<h3>${n} [${c}]</h3><p>${t}</p></div>`).join('');
 let b={p:3,m:2,v:1};
 const btn=(k,i,t,on,off)=>`<button data-k="${k}" data-i="${i}" aria-pressed="${on}"${off?' disabled':''}>${t}</button>`;
