@@ -11,7 +11,7 @@
 
 </head>
 <body>
-<nav aria-label="Sections"><a href="#top">Visual IPA</a><a href="#consonants">Consonants</a><a href="#vowels">Vowels</a><a href="/practice">Practice</a><a href="#font">Font</a></nav>
+<nav aria-label="Sections"><a href="#top">Visual IPA</a><a href="#consonants">Consonants</a><a href="#learn-vowels">Vowels</a><a href="/practice">Practice</a><a href="#font">Font</a></nav>
 
 <section id="top">
   <div class="in">
@@ -51,10 +51,21 @@
   <h2>Build any consonant</h2>
   <p class="lead">Pick where the sound is made, how the air gets out and whether your voice is on.</p>
   <div class="build"><div class="show" id="show" aria-live="polite"></div><div class="pick" id="pick"></div></div>
-  <details id="all"><summary class="btn"><span>Show all consonants</span><span>Hide all consonants</span></summary>
+  <div id="all"><button id="more" aria-expanded="false" aria-controls="fold"><span>Show all consonants</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5"/></svg></button><div id="fold" inert><div>
   <p>Each cell has the Visual IPA sign with its Latin IPA letter below. Shaded cells are sounds IPA considers impossible to make. Some sounds, such as [ʈ], [q], [ħ] and [ǃ], are <a href="#planned">not supported yet</a>.</p>
   <p>Looking for [j], [w], [ɥ] or [ɰ]? They’re the weak vowels [i̯], [u̯], [y̯] and [ɯ̯], so they’re drawn as vowels on a foot.</p>
-  <div class="scroll" tabindex="0" role="region" aria-label="Consonant table"><table class="ref-t" id="ct"></table></div></details>
+  <div class="scroll" tabindex="0" role="region" aria-label="Consonant table"><table class="ref-t" id="ct"></table></div></div></div></div>
+</section>
+
+<section id="learn-vowels" class="band">
+  <h2>Learn the vowels</h2>
+  <p class="lead">The curve is your tongue, and the upright line is only there so you can see where it is. The curve arches when the tongue is high and dips when it’s low.</p>
+  <div class="steps" id="heights"></div>
+  <h3>Then move the curve to the front or the back</h3><p class="lead">Left is the front of the mouth, by the lips. Here the tongue stays just below the middle.</p>
+  <div class="steps four" id="backs"></div>
+  <h3>A small circle means your lips are round</h3>
+  <p class="lead">Say “see”, hold the vowel and round your lips without moving your tongue. That’s the vowel in French “tu”. In each pair here, only the lips change. The circle is always on the left, where the lips are.</p>
+  <div class="duo" id="lips"></div>
 </section>
 
 <section id="vowels">
@@ -73,9 +84,7 @@
   </div></div>
 </section>
 
-<section id="how"><h2>How a vowel is built</h2><p class="lead">The curve is your tongue. The upright line never means anything by itself: it’s only there so you can see where the tongue is.</p><ul id="parts"></ul></section>
-
-<section id="words">
+<section id="words" class="band">
   <h2>Putting signs together</h2>
   <p class="lead">Write the signs left to right. When two vowels share one syllable, the weaker one stands on a small foot.</p>
   <div class="words" id="wl"></div>
@@ -157,7 +166,12 @@ $('ex-latin').innerHTML=fig('<span class="lat">k</span>','Latin IPA')+'<i>→</i
 const shape=(d,w=50)=>`<svg class="s" viewBox="-3 -3 ${w+6} 56" aria-hidden="true"><path d="${d}"/></svg>`;
 $('places').innerHTML=[['M25 0A25 25 0 0 0 25 50','Lips','Soft and round.','[p] in “pen”',25],['M34 0L0 34M9 25A25 25 0 0 0 34 50','Lip + teeth','The upper teeth reach over the lower lip.','[f] in “fan”',34],['M25 0L0 25L25 50','Teeth','Hard and sharp. The tongue touches them.','[θ] in “thin”',25],['M0 50V0L50 50','Ridge','The tongue goes up at the front, just behind the teeth.','[t] in “tea”'],['M0 50L25 0L50 50','Palate','The tongue goes up in the middle.','[ɲ] in “jalapeño”'],['M50 50V0L0 50','Velum','The tongue goes up at the back.','[k] in “cat”']].map(([d,n,t,e,w])=>`<div>${shape(d,w)}<h3>${n}</h3><p class="eg">${e}</p><p>${t}</p></div>`).join('');
 $('manners').innerHTML=[['t','Cross','The air is stopped.','[t] in “tea”'],['n','Curl','The air goes through the nose.','[n] in “no”'],['s','Short line','The air squeezes through and hisses.','[s] in “see”'],['ɹ','Gap','The tongue comes close but doesn’t touch.','[ɹ] in “red”'],['ɾ','Short double','The tongue taps once (in American English).','[ɾ] in “water”'],['r','Doubled','The tongue trills (in Spanish).','[r] in “perro”']].map(([c,n,t,e])=>`<div>${sign(c,'dim')}<h3>${n}</h3><p class="eg">${e}</p><p>${t}</p></div>`).join('');
-$('duo').innerHTML=[['s','sip','z','zip'],['f','fan','v','van'],['p','pat','b','bat'],['t','ten','d','den'],['k','cap','ɡ','gap']].map(a=>`<div>${[0,2].map(i=>`<div>${sign(a[i])}[${a[i]}]<span>“${a[i+1]}”</span></div>`).join('')}</div>`).join('');
+const step=([c,n,t,e])=>`<div>${sign(c)}<h3>${n}</h3><p class="eg">${e}</p><p>${t}</p></div>`;
+$('heights').innerHTML=[['i','High','An arch at the top of the line.','[i] in “see”'],['ɪ','Nearly high','The arch slides down.','[ɪ] in “sit”'],['e','Mid-high','The arch is at the bottom.','[e] in “they”'],['ɛ','Mid-low','Now it’s a dip, at the top.','[ɛ] in “bed”'],['æ','Nearly low','The dip slides down.','[æ] in “cat”'],['a','Low','The dip is at the bottom.','[a] in “my”']].map(step).join('');
+$('backs').innerHTML=[['ɛ','Front','Left of the line.','[ɛ] in “bed”'],['ɜ','Central','Across the line.','[ɜ] in British “bird”'],['ʌ','Back','Right of the line.','[ʌ] in “cup”'],['ə','Middle','Neither high nor low, so it’s flat.','[ə] in “about”']].map(step).join('');
+const pair=a=>`<div>${a.map(([c,w,l])=>`<div>${sign(c)}[${c}]<span>“${w}”${l?`<br>${l}`:''}</span></div>`).join('')}</div>`;
+$('duo').innerHTML=[[['s','sip'],['z','zip']],[['f','fan'],['v','van']],[['p','pat'],['b','bat']],[['t','ten'],['d','den']],[['k','cap'],['ɡ','gap']]].map(pair).join('');
+$('lips').innerHTML=[[['i','see'],['y','tu','French']],[['e','they'],['ø','deux','French']],[['ɛ','bed'],['œ','neuf','French']],[['ʌ','cup'],['ɔ','law']],[['ɑ','father'],['ɒ','lot','British']]].map(pair).join('');
 let b={p:3,m:2,v:1};
 const btn=(k,i,t,on,off)=>`<button data-k="${k}" data-i="${i}" aria-pressed="${on}"${off?' disabled':''}>${t}</button>`;
 const has=(m,p)=>TAB[m][p]&&TAB[m][p]!='-';
@@ -175,7 +189,7 @@ const build=focus=>{
   if(focus)$('pick').querySelector(focus)?.focus({preventScroll:true})};
 $('pick').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;b[t.dataset.k]=+t.dataset.i;build(`[data-k="${t.dataset.k}"][data-i="${t.dataset.i}"]`)});build();
 // Keep room for the longest description, so nothing moves when the sound changes.
-const room=()=>{const d=$('show').querySelector('div'),now=d.innerHTML;$('show').style.setProperty('--room','0');const h=Math.max(...TAB.flat(2).filter(c=>EX[c]).map(c=>{d.innerHTML=words(c);return d.offsetHeight}));d.innerHTML=now;$('show').style.setProperty('--room',h+'px')};
+const room=()=>{const d=$('show').querySelector('div'),now=d.innerHTML;$('show').style.setProperty('--room','0');const h=Math.max(...TAB.flat(2).filter(c=>EX[c]).map(c=>{d.innerHTML=words(c);return Math.ceil(d.getBoundingClientRect().height)}));d.innerHTML=now;$('show').style.setProperty('--room',h+'px')};
 room();document.fonts.ready.then(room);addEventListener('resize',room);
 
 /* ---- words ---- */
@@ -188,6 +202,7 @@ $('try').addEventListener('input',typed);addEventListener('resize',typed);docume
 /* ---- tables ---- */
 const one=c=>`<div>${M(c)}${c}</div>`, td=a=>a=='-'?'<td class="no"></td>':`<td>${a?`<div class="two">${a.filter(c=>c&&c!='_').map(one).join('')}</div>`:''}</td>`;
 $('ct').innerHTML=`<thead><tr><th></th>${PLACE.map(p=>`<th scope="col">${p}</th>`).join('')}</tr></thead><tbody>${TAB.map((r,m)=>`<tr><th scope="row">${HOW[m][0]}<small>${HOW[m][1]}</small></th>${r.map(td).join('')}</tr>`).join('')}</tbody>`;
+$('more').addEventListener('click',()=>{const o=$('fold').inert;$('fold').inert=!o;$('more').setAttribute('aria-expanded',o);$('more').firstChild.textContent=(o?'Hide':'Show')+' all consonants'});
 $('marks').tBodies[0].innerHTML=[['n̥','Voice off'],['ã','Through the nose'],['n̩','Forms its own syllable'],['t̪','Tongue on the teeth'],['e̞','Tongue a little lower'],['iː','Long'],['á à â','Tones'],['d͡ʒ','Two signs, one sound']].map(([i,t])=>`<tr><td>${M(i)}</td><td>[${i}]</td><td>${t}</td></tr>`).join('');
 
 
@@ -242,14 +257,14 @@ function chart(){
   let o=quad(0,T,'var(--band)')+quad(T,2*T,'var(--mid)')+quad(2*T,1,'var(--band)');
   o+=`<path fill="none" stroke="var(--line)" stroke-width="1.5" d="${ln(0,0,0,1)+ln(1,0,1,1)+ln(.5,0,.5,1)+[0,T,2*T,1].map(h=>ln(0,h,1,h)).join('')}"/>`;
   o+=['Front','Central','Back'].map((t,i)=>`<text x="${px(i/2,0)}" y="16" text-anchor="middle">${t}</text>`).join('');
-  const off=k*18+9;
+  const off=k*18+9, ip=clamp(k*54,25,40);
   REF.forEach(([u,v,x,h],i)=>{
     const cx=px(x,h),cy=py(h);
     o+=`<circle cx="${cx}" cy="${cy}" r="3" fill="var(--line)"/>`;
     [u,v].forEach((c,r)=>{ if(!c)return;
       const gx=cx+(r?off+k*10:-off), hw=k*18+8, hh=k*28;
       o+=`<g class="ref" data-i="${i}" data-r="${r}" transform="translate(${f(gx)} ${f(cy)})"><title>${c}</title><rect x="${-hw}" y="${-hh}" width="${2*hw}" height="${2*hh}" fill="transparent"/>`+
-      (ipa?`<text text-anchor="middle" y="7" paint-order="stroke" stroke="var(--bg)" stroke-width="5">${c}</text>`
+      (ipa?`<text text-anchor="middle" y="${f(ip*.32)}" style="font-size:${f(ip)}px" paint-order="stroke" stroke="var(--bg)" stroke-width="5">${c}</text>`
           :`<g class="g halo2" transform="scale(${k})" stroke-width="${f(7/k)}">${symbol(x,h,r)}</g><g class="g" transform="scale(${k})" stroke-width="${f(2/k)}">${symbol(x,h,r)}</g>`)+'</g>';
     });
   });
@@ -318,12 +333,7 @@ $('copy').addEventListener('click',async()=>{
 });
 
 const row=a=>`<svg viewBox="-30 -30 ${a.length*60} 60" aria-hidden="true">${a.map((q,i)=>`<g transform="translate(${i*60})">${symbol(...q)}</g>`).join('')}</svg>`;
-$('parts').innerHTML=[
- ['Shape of the curve: high, middle or low','It bends up when the tongue is high, bends down when it’s low, and is straight in the middle.',[[.5,S,0],[.5,.5,0],[.5,5*S,0]]],
- ['Side to side: front to back','Left of the line means the tongue is at the front, by the lips. Right of it means the back.',[[0,.5,0],[.5,.5,0],[1,.5,0]]],
- ['Up and down: exact height','The higher the curve sits on the line, the higher the tongue is within that group.',[[.5,0,0],[.5,S,0],[.5,T,0]]],
- ['Small circle: rounded lips','It is always on the left, where the lips are. No circle means unrounded.',[[1,S,0],[1,S,1]]]
-].map(([b,t,g])=>`<li>${row(g)}<b>${b}</b>${t}</li>`).join('');
+
 
 const ro=new ResizeObserver(()=>requestAnimationFrame(chart)); ro.observe($('map').parentElement); chart();
 }
