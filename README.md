@@ -4,41 +4,30 @@
 
 [**visualipa.org**](https://visualipa.org) · [Download the font](https://github.com/ShacharHarshuv/visual-ipa/raw/main/fonts/VisualIPA.ttf)
 
-Latin IPA gives a sound a letter. Visual IPA shows you how to make it: where your tongue is, what your lips do and how the air gets out. This is the word "moon":
+This is the word "moon":
 
 ![The word moon, [mun], in Visual IPA. m: lips closed, air through the nose. u: tongue high at the back, lips rounded. n: tongue on the ridge, air through the nose.](images/moon.svg)
 
 [m] and [n] both end in the same curl, because in both the air goes through the nose.
 
-## Sounds that are alike look alike
+## Why Visual IPA?
 
-[p], [b] and [m] are all made with the lips. Latin letters don't show that. In Visual IPA they share a shape, and the same small changes work everywhere.
+- **Similar sounds look similar.** [p], [b] and [m] are all made with the lips, so they share a shape.
+- **Learn just a few principles.** Tongue on the ridge + air stopped = [t]. Once you know the parts, you can understand a new sound without looking it up in a chart.
+- **The full range of vowels.** Your tongue can stop anywhere, but IPA has a fixed set of vowel letters. Visual IPA can draw every vowel, even the ones in between.
+- **Truly international.** Latin IPA is based on one alphabet. Visual IPA is based on the mouth, so its signs make sense whatever alphabet you grew up with.
 
 ![Three groups of sounds in Latin IPA, with the Visual IPA signs below: p, b, m; t, d, n; k, g, ŋ. In Visual IPA, the signs in each group share a shape.](images/families.svg)
 
 ## How it works
 
-**Consonants** are drawn with the lips on the left and the throat on the right, like a face looking left. The main shape is where the sound is made. What you add to it is how the air gets out:
+A consonant's main shape is where the sound is made, and what you add to it is how the air gets out. In a vowel, the curve is your tongue.
 
-| Kind of sound | What you add |
-|---|---|
-| Stop, like [t] | a cross |
-| Nasal, like [n] | a curl |
-| Fricative, like [s] | a short line |
-| Approximant, like [ɹ] | a gap |
-| Lateral, like [l] | nothing |
-| Tap, like [ɾ] | a short double |
-| Trill, like [r] | the shape is doubled |
-
-A dot means that the voice is on: it turns [t] into [d].
-
-**Vowels** have an arc for the tongue, which moves the way your tongue does. A small circle on the left means the lips are rounded.
-
-[Learn Visual IPA](https://visualipa.org/#consonants), with examples and an interactive vowel chart, or [practice reading](https://visualipa.org/practice).
+**[Learn it on visualipa.org](https://visualipa.org/#consonants)**, with all the signs, example words and an interactive vowel chart. Then [practice reading](https://visualipa.org/practice).
 
 ## Using the font
 
-You type ordinary IPA, and the font shows it as Visual IPA. The text underneath doesn't change, so you can still search it, copy it and switch back.
+You type ordinary IPA, and the font shows it as Visual IPA. The text underneath doesn't change, so you can still search it, copy it and switch back. [Try it on the website](https://visualipa.org/#font).
 
 **On your computer:** install [`VisualIPA.ttf`](fonts/VisualIPA.ttf), then pick Visual IPA in your font menu.
 
