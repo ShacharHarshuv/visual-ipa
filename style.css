@@ -130,3 +130,6 @@ footer{background:var(--deep);color:var(--pale);padding-block:32px;text-align:ce
 @media(max-width:760px){nav{gap:13px;font-size:15px}nav a:first-child{padding-right:0}.duo>div:last-child{grid-column:1/-1}#why .cells{gap:20px 14px}#why .cells div{flex:1 1 90px}#marks td{padding-right:8px;white-space:normal}#marks td .m{font-size:30px;white-space:nowrap}#marks td:nth-child(2){white-space:nowrap}}
 h3,.steps p,.words p{text-wrap:balance}
 #stress .m{font-size:40px}@media(max-width:760px){#stress .m{font-size:min(32px,8vw)}}
+.steps.three{grid-template-columns:repeat(3,minmax(0,1fr))!important;max-width:720px;margin-inline:auto}
+.slide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:34px}.slide>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 6px;align-content:start;background:var(--mid);border-radius:14px;padding:14px 10px 16px;text-align:center}.slide h4{grid-column:1/-1;margin:0;font-size:17px}.slide .s{height:62px;width:auto;display:block;margin:0 auto 10px}.slide span{display:block;color:var(--soft);font-size:15px;line-height:1.3}
+@media(max-width:760px){.slide{grid-template-columns:minmax(0,1fr);gap:12px}}

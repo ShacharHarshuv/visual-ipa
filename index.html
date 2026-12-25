@@ -57,10 +57,13 @@
 
 <section id="learn-vowels" class="band">
   <h2>Learn the vowels</h2>
-  <p class="lead">The curve is your tongue, and the upright line is only there so you can see where it is. The curve arches when the tongue is high and dips when it’s low.</p>
-  <div class="steps" id="heights"></div>
-  <h3>Then move the curve to the front or the back</h3><p class="lead">Left is the front of the mouth, by the lips. Here the tongue stays just below the middle.</p>
-  <div class="steps four" id="backs"></div>
+  <p class="lead">The curve is your tongue, and the upright line is only there so you can see where it is. Tongue height has three sectors, and each has its own shape.</p>
+  <div class="steps three" id="sectors"></div>
+  <h3>Then slide the curve down the line</h3>
+  <p class="lead">Within a sector, the lower the curve sits on the line, the lower your tongue. At the bottom, it changes shape and starts the next sector from the top.</p>
+  <div class="slide" id="heights"></div>
+  <h3>Then move the curve to the front or the back</h3><p class="lead">Left is the front of the mouth, by the lips. These three are all at the top of the low sector.</p>
+  <div class="steps three" id="backs"></div>
   <h3>A small circle means your lips are round</h3>
   <p class="lead">Say “see”, hold the vowel and round your lips without moving your tongue. That’s the vowel in French “tu”. In each pair here, only the lips change. The circle is always on the left, where the lips are.</p>
   <div class="duo" id="lips"></div>
@@ -168,8 +171,11 @@ const shape=(d,w=50)=>`<svg class="s" viewBox="-3 -3 ${w+6} 56" aria-hidden="tru
 $('places').innerHTML=[['M25 0A25 25 0 0 0 25 50','Lips','Soft and round.','[p] in “pen”',25],['M34 0L0 34M9 25A25 25 0 0 0 34 50','Lip + teeth','The upper teeth reach over the lower lip.','[f] in “fan”',34],['M25 0L0 25L25 50','Teeth','Hard and sharp. The tongue touches them.','[θ] in “thin”',25],['M0 50V0L50 50','Ridge','The tongue goes up at the front, just behind the teeth.','[t] in “tea”'],['M0 50L25 0L50 50','Palate','The tongue goes up in the middle.','[ɲ] in “jalapeño”'],['M50 50V0L0 50','Velum','The tongue goes up at the back.','[k] in “cat”']].map(([d,n,t,e,w])=>`<div>${shape(d,w)}<h3>${n}</h3><p class="eg">${e}</p><p>${t}</p></div>`).join('');
 $('manners').innerHTML=[['t','Cross','The air is stopped.','[t] in “tea”'],['n','Curl','The air goes through the nose.','[n] in “no”'],['s','Short line','The air squeezes through and hisses.','[s] in “see”'],['ɹ','Gap','The tongue comes close but doesn’t touch.','[ɹ] in “red”'],['ɾ','Short double','The tongue taps once (in American English).','[ɾ] in “water”'],['r','Doubled','The tongue trills (in Spanish).','[r] in “perro”']].map(([c,n,t,e])=>`<div>${sign(c,'dim')}<h3>${n}</h3><p class="eg">${e}</p><p>${t}</p></div>`).join('');
 const step=([c,n,t,e])=>`<div>${sign(c)}<h3>${n}</h3><p class="eg">${e}</p><p>${t}</p></div>`;
-$('heights').innerHTML=[['i','High','An arch at the top of the line.','[i] in “see”'],['ɪ','Nearly high','The arch slides down.','[ɪ] in “sit”'],['e','Mid-high','The arch is at the bottom.','[e] in “they”'],['ɛ','Mid-low','Now it’s a dip, at the top.','[ɛ] in “bed”'],['æ','Nearly low','The dip slides down.','[æ] in “cat”'],['a','Low','The dip is at the bottom.','[a] in “my”']].map(step).join('');
-$('backs').innerHTML=[['ɛ','Front','Left of the line.','[ɛ] in “bed”'],['ɜ','Central','Across the line.','[ɜ] in British “bird”'],['ʌ','Back','Right of the line.','[ʌ] in “cup”'],['ə','Middle','Neither high nor low, so it’s flat.','[ə] in “about”']].map(step).join('');
+// A vowel drawn from its curve: which way it bends, where it sits and where the line is.
+const curve=(bend,y,x)=>`<svg class="s" viewBox="-3 -3 42 56" aria-hidden="true"><path d="M0 ${y}${bend?`A19.5 19.5 0 0 ${bend>0?1:0} 36 ${y}`:'H36'}"/><path class="line" d="M${x} 0V50"/></svg>`;
+$('sectors').innerHTML=[[1,31,'High','The curve arches up.','“see”, “sit”, “they”'],[0,25,'Middle','The curve is flat.','the a in “about”'],[-1,19,'Low','The curve dips down.','“bed”, “cat”, “my”']].map(([b,y,n,t,e])=>`<div>${curve(b,y,18)}<h3>${n}</h3><p class="eg">${e}</p><p>${t}</p></div>`).join('');
+$('heights').innerHTML=[['High',[sign('i'),'[i]','“see”'],[sign('ɪ'),'[ɪ]','“sit”'],[sign('e'),'[e]','“they”']],['Middle',[curve(0,0,36),'–','no IPA letter'],[curve(0,25,36),'[e̞]','Spanish “bebé”'],[curve(0,50,36),'–','no IPA letter']],['Low',[sign('ɛ'),'[ɛ]','“bed”'],[sign('æ'),'[æ]','“cat”'],[sign('a'),'[a]','“my”']]].map(([n,...v])=>`<div><h4>${n}</h4>${v.map(([g,i,w])=>`<div>${g}${i}<span>${w}</span></div>`).join('')}</div>`).join('');
+$('backs').innerHTML=[['ɛ','Front','Left of the line.','[ɛ] in “bed”'],['ɜ','Central','Across the line.','[ɜ] in British “bird”'],['ʌ','Back','Right of the line.','[ʌ] in “cup”']].map(step).join('');
 const pair=a=>`<div>${a.map(([c,w,l])=>`<div>${sign(c)}[${c}]<span>“${w}”${l?`<br>${l}`:''}</span></div>`).join('')}</div>`;
 $('duo').innerHTML=[[['s','sip'],['z','zip']],[['f','fan'],['v','van']],[['p','pat'],['b','bat']],[['t','ten'],['d','den']],[['k','cap'],['ɡ','gap']]].map(pair).join('');
 $('lips').innerHTML=[[['i','see'],['y','tu','French']],[['e','they'],['ø','deux','French']],[['ɛ','bed'],['œ','neuf','French']],[['ʌ','cup'],['ɔ','law']],[['ɑ','father'],['ɒ','lot','British']]].map(pair).join('');
