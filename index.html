@@ -57,11 +57,12 @@ svg.s{overflow:visible;fill:none;stroke:currentColor;stroke-width:4.8;stroke-lin
 .cells div{flex:1 1 130px;max-width:270px}
 .cells .m{display:block;font-size:clamp(84px,13vw,176px);line-height:1.3;white-space:nowrap}
 .cells b,.cells i{display:block;font-style:normal}.cells i{color:var(--pale);font-size:15px;line-height:1.35}
-.cells .st{flex:0 1 80px}
-.type{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:24px}
-.type label{flex:none}
-.type input{flex:1 1 240px;max-width:420px;min-height:48px;padding:6px 14px;border:0;border-radius:10px;background:#fff;color:#10272d;font-size:20px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{border-radius:22px;background:#ffffff1f}.chips button:hover{background:#ffffff38}
+.show-w{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1*max(5vw,16px,calc(50vw - 620px)))}.show-w::-webkit-scrollbar{display:none}
+.show-w>div{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;justify-content:center}
+.show-w button{padding:0;min-height:0;font-size:clamp(72px,13vw,160px);line-height:1.5;white-space:nowrap;border-radius:10px;transition:color .15s,opacity .15s}
+.show-w>.hit button{opacity:.45}.show-w>.hit .now{opacity:1;color:var(--pop)}
+.cap{min-height:3.1em;text-align:center;font-size:19px;color:var(--pale);margin:4px 0 14px;text-wrap:balance}.cap b{color:#fff}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.chips button{border-radius:22px;background:#ffffff1f}.chips button:hover{background:#ffffff38}.chips [aria-pressed=true],.chips [aria-pressed=true]:hover{background:#fff;color:#10272d}
 /* family comparison */
 .vs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(20px,5vw,72px)}
 .vs table{width:100%;border-collapse:collapse;font-size:clamp(30px,4vw,46px);text-align:center}
@@ -132,9 +133,10 @@ pre{overflow-x:auto;background:var(--band);padding:16px 18px;border-radius:12px;
 #marks{width:100%;border-collapse:collapse}#marks td{padding:8px 12px 8px 0;border-bottom:1px solid var(--line)}#marks .m{font-size:36px;line-height:1.7}
 footer{background:var(--deep);color:var(--pale);padding-block:32px}
 @media(max-width:1000px){.steps,.steps.six{grid-template-columns:repeat(3,minmax(0,1fr))}#parts,.words{grid-template-columns:1fr 1fr}}
-@media(max-width:760px){.about,.two-col,.build{grid-template-columns:minmax(0,1fr)}.vs{gap:28px 14px}.vs table{font-size:26px}.vs caption{font-size:15px}
+@media(max-width:360px){.cap{min-height:6.4em!important}}
+@media(max-width:760px){.cap{min-height:4.8em;font-size:17px;margin-bottom:6px}.about,.two-col,.build{grid-template-columns:minmax(0,1fr)}.vs{gap:28px 14px}.vs table{font-size:26px}.vs caption{font-size:15px}
 .steps,.steps.six{grid-template-columns:1fr 1fr}.ans{grid-template-columns:1fr 1fr}nav{gap:18px}.words .m{font-size:42px}
-.vc{display:flex;flex-direction:column}.glyph{order:-1;padding-block:14px;gap:12px}#big{height:170px}dl{font-size:15px}.cells{min-height:0}.cells .m{font-size:78px}.cells div{flex-basis:100px}.cells .st{flex-basis:70px}}
+.vc{display:flex;flex-direction:column}.glyph{order:-1;padding-block:14px;gap:12px}#big{height:170px}dl{font-size:15px}.cells{min-height:0}.cells .m{font-size:78px}.cells div{flex-basis:100px}}
 </style>
 </head>
 <body>
@@ -148,8 +150,9 @@ footer{background:var(--deep);color:var(--pale);padding-block:32px}
     <div class="about"><p><b>Visual IPA is an alternative to the International Phonetic Alphabet</b>, the letters that dictionaries and linguists use to write down sounds. In Visual IPA, each sign shows how to make the sound: where your tongue is, what your lips do and how the air gets out.</p>
     <div class="go"><a class="btn" href="#consonants">Learn Visual IPA</a><a class="btn alt" href="#font">Get the font</a></div></div>
   </div>
-  <div class="cells" id="cells" aria-live="polite"></div>
-  <div class="type"><label for="ipa">Type a word in IPA</label><input id="ipa" value="maʊ̯θ" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="chips" id="chips"></div></div>
+  <div class="show-w" id="car" role="group" aria-roledescription="carousel" aria-label="Example words"></div>
+  <div class="cap" id="cap" aria-hidden="true"></div>
+  <div class="chips" id="chips"></div>
 </section>
 
 <section id="history" class="band">
@@ -247,7 +250,6 @@ footer{background:var(--deep);color:var(--pale);padding-block:32px}
 <script>
 {
 const $=i=>document.getElementById(i), M=t=>`<span class="m">${t}</span>`;
-const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // A sign drawn from its parts, so that each part can have its own colour.
 const sign=(c,cls='')=>{const g=SIGNS[c];return `<svg class="s ${cls}" viewBox="-3 -3 ${g.w+6} 56" aria-hidden="true">`+
   [...g.p].sort((a,b)=>(a[0]=='manner')-(b[0]=='manner')).map(([r,d])=>`<path class="${r}" d="${d}"/>`).join('')+(g.dot?`<circle class="dot" cx="${g.dot[0]}" cy="${g.dot[1]}" r="4.6"/>`:'')+(g.ring?`<circle class="ring" cx="${g.ring[0]}" cy="${g.ring[1]}" r="5"/>`:'')+'</svg>'};
@@ -273,12 +275,13 @@ const split=t=>t.normalize('NFD').replace(/c\u0327/g,'ç').match(/[ˈˌ.]|(?:[^\
 // The font puts stress on the vowel, so its cell gets it too: the first full vowel after the mark.
 const parts=t=>{const o=[];let on=false;for(const c of split(t)){if(c=='ˈ'||c=='ˌ'){on=c=='ˈ';continue}
   const core=/^[iyɨʉɯuɪʏʊeøɘɵɤoəɛœɜɞʌɔæɐaɶɑɒɚɝ]/.test(c)&&!c.includes('\u032F')||c.includes('\u0329');o.push(on&&core?'ˈ'+c:c);if(core)on=false}return o};
-const cell=t=>{const hit=t[0]=='ˈ'&&t.length>1, shown=t;if(hit)t=t.slice(1);
-  if(t=='.')return `<div class="st">${M(t)}<b>[.]</b><i>New syllable</i></div>`;
+// The letter, and what it means in words
+const about=t=>{const hit=t[0]=='ˈ'&&t.length>1;if(hit)t=t.slice(1);
   const k=[...t].filter(c=>!/[\p{M}ːˑ˞ʰʷʲˠˤⁿˡ]/u.test(c)); let d;
   if(k.length>1)d=`[${k[0]}] and [${k[1]}] as one sound`; else{d=SAY[k[0]]||'Not drawn yet, so you see the IPA letter';if(SAY[k[0]])for(const c of t.slice(k[0].length))if(MK[c])d+='; '+MK[c]}
   if(hit)d+='; stressed';
-  return `<div>${M(esc(shown))}<b>[${esc(t)}]</b><i>${esc(d)}</i></div>`};
+  return [t,d]};
+const cell=t=>{const [l,d]=about(t);return `<div>${M(t)}<b>[${l}]</b><i>${d}</i></div>`};
 
 /* ---- headline ---- */
 {const TAGS=[['An alphabet that shows you how to make the sound','ən ˈælfəbɛt ðət ʃoʊ̯z ju haʊ̯ tə meɪ̯k ðə saʊ̯nd'],['Every sign tells you how to say it','ˈɛvɹi saɪ̯n tɛlz ju haʊ̯ tə seɪ̯ ɪt'],['See where your tongue goes','si wɛɹ jɚ tʌŋ ɡoʊ̯z']];
@@ -294,10 +297,25 @@ $('stage').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 show()}
 
 /* ---- first screen ---- */
-const read=()=>{const p=parts($('ipa').value.replace(/[[\]/]/g,'')).slice(0,24);$('cells').innerHTML=p.length?p.map(cell).join(''):'<p>Type something below, or pick a word.</p>'};
-$('chips').innerHTML=[['mouth','maʊ̯θ'],['hello','həˈloʊ̯'],['cheese','t͡ʃiːz'],['vision','ˈvɪʒən'],['yes','jɛs'],['nicht (German)','nɪçt'],['bon (French)','bɔ̃'],['figlio (Italian)','ˈfiʎːo']].map(([w,i])=>`<button data-i="${i}">${w}</button>`).join('');
-$('chips').addEventListener('click',e=>{const i=e.target.dataset.i;if(i){$('ipa').value=i;read()}});
-$('ipa').addEventListener('input',read);read();
+{const W=[['mouth','English','maʊ̯θ'],['hello','English','həˈloʊ̯'],['cheese','English','t͡ʃiːz'],['vision','English','ˈvɪʒən'],['yes','English','jɛs'],['nicht','German','nɪçt'],['bon','French','bɔ̃'],['figlio','Italian','ˈfiʎːo']];
+const C=$('car'),B=$('chips');let k=0,auto=!matchMedia('(prefers-reduced-motion:reduce)').matches,over=false;
+C.innerHTML=W.map(([w,l,i])=>`<div role="group" aria-label="${w} (${l})">${parts(i).map(t=>{const [c,d]=about(t);return `<button class="m" data-c="${c}" data-d="${d}" aria-label="[${c}] ${d}">${t}</button>`}).join('')}</div>`).join('');
+B.innerHTML=W.map(([w,l],i)=>`<button data-i="${i}">${w}${l=='English'?'':` (${l})`}</button>`).join('');
+const S=[...C.children];
+const say=b=>{S.forEach(d=>d.classList.toggle('hit',!!b&&d.contains(b)));C.querySelectorAll('.now').forEach(x=>x.classList.remove('now'));if(b)b.classList.add('now');
+  $('cap').innerHTML=b?`<b>[${b.dataset.c}]</b><br>${b.dataset.d}`:`<b>${W[k][0]}</b> [${W[k][2]}] ${W[k][1]}<br>${matchMedia('(hover:hover)').matches?'Point at':'Tap'} a sign to see how it’s made`};
+const mark=()=>{S.forEach((d,i)=>d.inert=i!=k);[...B.children].forEach((b,i)=>b.setAttribute('aria-pressed',i==k));say()};
+const go=i=>{k=i;mark();C.scrollTo({left:S[i].offsetLeft-C.offsetLeft,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+B.addEventListener('click',e=>{const i=e.target.dataset.i;if(i){auto=false;go(+i)}});
+let Q;C.addEventListener('scroll',()=>{clearTimeout(Q);Q=setTimeout(()=>{const i=Math.round(C.scrollLeft/C.clientWidth);if(i!=k){k=i;mark()}},140)});
+C.addEventListener('touchstart',()=>auto=false,{passive:true});C.addEventListener('wheel',e=>{if(e.deltaX)auto=false},{passive:true});
+const at=e=>{const b=e.target.closest('button');if(b)say(b)};
+C.addEventListener('pointerover',at);C.addEventListener('focusin',e=>{over=true;at(e)});C.addEventListener('focusout',()=>{over=false;say()});C.addEventListener('click',e=>{auto=false;at(e)});
+C.addEventListener('pointerenter',()=>over=true);C.addEventListener('pointerleave',e=>{over=false;if(e.pointerType=='mouse')say()});
+addEventListener('resize',()=>C.scrollTo({left:k*C.clientWidth,behavior:'instant'}));
+// The headline's pause button stops the words too.
+setInterval(()=>{if(auto&&!over&&!document.hidden&&$('play').getAttribute('aria-label')=='Pause')go((k+1)%W.length)},4500);
+mark()}
 
 /* ---- families ---- */
 $("hist-f").innerHTML=sign('f');
