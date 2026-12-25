@@ -64,8 +64,8 @@ svg.s{overflow:visible;fill:none;stroke:currentColor;stroke-width:4.8;stroke-lin
 .cap{min-height:3.1em;text-align:center;font-size:19px;color:var(--pale);margin:4px 0 14px;text-wrap:balance}.cap b{color:#fff}
 .chips,#chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}#chips{display:contents}.chips button{border-radius:22px;background:#ffffff1f}.chips button:hover{background:#ffffff38}.chips [aria-pressed=true],.chips [aria-pressed=true]:hover{background:#fff;color:#10272d}
 /* family comparison */
-.ben{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(24px,4vw,48px);margin-top:28px}.ben p{color:var(--soft)}
-.ex{display:flex;align-items:flex-end;gap:14px;height:100px;margin-bottom:16px;color:var(--ink)}.ex .s{height:62px;width:auto;display:block}.ex figure{margin:0;display:grid;justify-items:center;gap:12px}.ex .lat{font-size:60px;line-height:50px;height:62px}.ex figcaption,.ex i{font-style:normal;color:var(--soft);line-height:1.3}.ex i{font-size:26px;align-self:center}
+.ben{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px clamp(24px,6vw,72px);margin-top:28px}.ben p{color:var(--soft)}
+.ex{display:flex;align-items:flex-end;gap:14px;height:100px;margin-bottom:16px;color:var(--ink)}.ex .s{height:62px;width:auto;display:block}.ex figure{margin:0;display:grid;justify-items:center;gap:12px}.ex .mid{color:var(--manner)}.ex .lat{font-size:60px;line-height:50px;height:62px}.ex figcaption,.ex i{font-style:normal;color:var(--soft);line-height:1.3}.ex i{font-size:26px;align-self:center}
 /* consonant lessons */
 .band{background:var(--band)}
 .steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:28px;margin-bottom:52px}
@@ -158,6 +158,7 @@ footer{background:var(--deep);color:var(--pale);padding-block:32px}
   <div class="ben">
     <div><div class="ex" id="ex-alike"></div><h3>Similar sounds look similar</h3><p>[p], [b] and [m] are all made with the lips, so they share a shape.</p></div>
     <div><div class="ex" id="ex-rules"></div><h3>Learn just a few principles</h3><p>Tongue on the ridge + air stopped = [t]. Once you know the parts, you can understand a new sound without looking it up in a chart.</p></div>
+    <div><div class="ex" id="ex-range"></div><h3>The full range of vowels</h3><p>Your tongue can stop anywhere, but IPA has a fixed set of vowel letters. Visual IPA can draw every vowel, even the ones in between.</p></div>
     <div><div class="ex" id="ex-latin"></div><h3>Truly international</h3><p>In Latin IPA, [j] isn’t the j in “jam”. It’s the y in “yes”. Visual IPA has no Latin bias: it draws the mouth, which we all share.</p></div>
   </div>
 </section>
@@ -394,6 +395,9 @@ const REF=[['i','y',0,0],['ɨ','ʉ',.5,0],['ɯ','u',1,0],['ɪ','ʏ',.22,S],['','
 ['e','ø',0,T],['ɘ','ɵ',.5,T],['ɤ','o',1,T],['e̞','ø̞',0,.5],['ə','',.5,.5,'ɵ̞'],['ɤ̞','o̞',1,.5],
 ['ɛ','œ',0,2*T],['ɜ','ɞ',.5,2*T],['ʌ','ɔ',1,2*T],['æ','',0,5*S],['ɐ','',.5,5*S,'ɞ̞'],['a','ɶ',0,1],['ɑ','ɒ',1,1]];
 const HN=['close','near-close','close-mid','mid','open-mid','near-open','open'];
+
+// Benefits: front vowels from [i] to [ɛ], with the ones that fall between the letters in colour.
+$('ex-range').innerHTML=['i','','e','','ɛ'].map((c,i)=>`<figure><svg class="s${c?'':' mid'}" viewBox="-21 -28 42 56" aria-hidden="true">${symbol(0,i*T/2,0)}</svg><figcaption>${c||'&nbsp;'}</figcaption></figure>`).join('');
 
 let st={x:.12,h:.24,r:1}, ipa=false, G;
 const left=h=>G.l+h*G.slant, px=(x,h)=>left(h)+x*(G.r-left(h)), py=h=>G.t+h*(G.b-G.t);
