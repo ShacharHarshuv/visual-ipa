@@ -10,7 +10,7 @@ const AT=['at the lips','with the lower lip on the upper teeth','with the tongue
 const HOW=[['Stop','cross','Air stopped'],['Nasal','curl','Air through the nose'],['Fricative','short line','Air squeezed through'],['Approximant','gap','Close, but not touching'],['Lateral','nothing added','Air around the sides of the tongue'],['Tap','short double','One quick tap'],['Trill','doubled','Trilled']];
 // rows: manner; columns: place; "plain voiced", "-" for a sound IPA considers impossible
 const TAB=['p b|||t d||c ɟ|k ɡ|ʔ','_ m|_ ɱ||_ n||_ ɲ|_ ŋ|-','ɸ β|f v|θ ð|s z|ʃ ʒ|ç ʝ|x ɣ|h ɦ','|_ ʋ||_ ɹ||||-','-|-||_ l||_ ʎ|_ ʟ|-','|_ ⱱ||_ ɾ|||-|-','_ ʙ|||_ r|||-|-'].map(r=>r.split('|').map(c=>c=='-'?c:c?c.split(' '):0));
-const EX={p:'p in “pen”',b:'b in “bad”',t:'t in “tea”',d:'d in “day”',c:'ty in Hungarian “tyúk”',ɟ:'gy in Hungarian “gyár”',k:'c in “cat”',ɡ:'g in “go”',ʔ:'the catch in the middle of “uh-oh”',m:'m in “man”',ɱ:'m in “symphony”',n:'n in “no”',ɲ:'ñ in Spanish “año”',ŋ:'ng in “sing”',ɸ:'like blowing out a candle',β:'a soft, buzzing b with the lips barely open',f:'f in “fan”',v:'v in “van”',θ:'th in “thin”',ð:'th in “this”',s:'s in “see”',z:'z in “zoo”',ʃ:'sh in “she”',ʒ:'s in “vision”',ç:'ch in German “ich”',ʝ:'y in “yes”, with a buzz',x:'ch in Scottish “loch”',ɣ:'γ in Greek “γάλα”',h:'h in “hat”',ɦ:'h in “ahead”, for many speakers',ʋ:'between v and w',ɹ:'r in “red”',l:'l in “leg”',ʎ:'gl in Italian “figlio”',ʟ:'an l made with the back of the tongue; very rare',ⱱ:'a quick flick of the lower lip; rare',ɾ:'t in American “city”',r:'rr in Spanish “perro”',ʙ:'like “brrr” with the lips'};
+const EX={p:'p in “pen”',b:'b in “bad”',t:'t in “tea”',d:'d in “day”',c:'ty in Hungarian “kutya” (dog)',ɟ:'gy in Hungarian “gyám” (guardian)',k:'c in “cat”',ɡ:'g in “go”',ʔ:'the catch in the middle of “uh-oh”',m:'m in “man”',ɱ:'m in “symphony”',n:'n in “no”',ɲ:'ñ in Spanish “español”',ŋ:'ng in “sing”',ɸ:'f in Japanese “fune” (boat)',β:'ʋ in Ewe “Eʋe”, the name of the language',f:'f in “fan”',v:'v in “van”',θ:'th in “thin”',ð:'th in “this”',s:'s in “see”',z:'z in “zoo”',ʃ:'sh in “she”',ʒ:'s in “vision”',ç:'ch in German “nicht” (not)',ʝ:'γ in Greek “γεια” (hi)',x:'ch in German “Buch” (book)',ɣ:'γ in Greek “γάλα” (milk)',h:'h in “hat”',ɦ:'h in “ahead”, for many speakers',ʋ:'v in Finnish “vauva” (baby)',ɹ:'r in “red”',l:'l in “leg”',ʎ:'gl in Italian “figlio” (son)',ʟ:'gl in Mid-Wahgi “aglagle” (dizzy), from Papua New Guinea',ⱱ:'vw in Mono “vwa” (send), from Congo',ɾ:'t in American “city”',r:'rr in Spanish “perro” (dog)',ʙ:'b in Kele [ᵐʙulim] (face), from Papua New Guinea'};
 const V=[['i','y','front','close'],['ɨ','ʉ','central','close'],['ɯ','u','back','close'],['ɪ','ʏ','near-front','near-close'],['','ʊ','near-back','near-close'],['e','ø','front','close-mid'],['ɘ','ɵ','central','close-mid'],['ɤ','o','back','close-mid'],['ə','','central','mid'],['ɛ','œ','front','open-mid'],['ɜ','ɞ','central','open-mid'],['ʌ','ɔ','back','open-mid'],['æ','','front','near-open'],['ɐ','','central','near-open'],['a','ɶ','front','open'],['ɑ','ɒ','back','open']];
 const HT={close:'high','near-close':'fairly high','close-mid':'above the middle',mid:'in the middle','open-mid':'below the middle','near-open':'fairly low',open:'low'};
 const BK={front:'at the front','near-front':'near the front',central:'in the centre','near-back':'near the back',back:'at the back'};
@@ -32,3 +32,20 @@ const about=t=>{const hit=t[0]=='ˈ'&&t.length>1;if(hit)t=t.slice(1);
   if(hit)d+='; stressed';
   return [t,d]};
 const cell=t=>{const [l,d]=about(t);return `<div>${M(t)}<b>[${l}]</b><i>${d}</i></div>`};
+// Sounds English doesn't have: the sound to start from, what to change, and what that changes in the sign.
+const FROM={
+c:['k','touch the palate with the middle of your tongue','Only the place shape changes'],
+ɟ:['ɡ','touch the palate with the middle of your tongue','Only the place shape changes'],
+ɲ:['n','touch the palate with the middle of your tongue','Only the place shape changes'],
+ɸ:['p','let the air squeeze through your lips','The cross becomes a short line'],
+β:['b','let the air squeeze through your lips','The cross becomes a short line'],
+ç:['ʃ','raise the middle of your tongue to the palate','Only the place shape changes'],
+ʝ:['ʒ','raise the middle of your tongue to the palate','Only the place shape changes'],
+x:['k','let the air squeeze through','The cross becomes a short line'],
+ɣ:['ɡ','let the air squeeze through','The cross becomes a short line'],
+ʋ:['v','loosen your lip until the buzz stops','The short line becomes a gap'],
+ʎ:['l','touch the palate with the middle of your tongue','Only the place shape changes'],
+ʟ:['l','touch the velum with the back of your tongue, as for [k]','Only the place shape changes'],
+ⱱ:['v','let your lip flick past your teeth just once','The short line becomes a short double'],
+r:['ɾ','let your tongue keep bouncing','The short double grows to full length'],
+ʙ:['b','let the air flap your lips, like “brrr”','The cross goes and the curve is doubled']};

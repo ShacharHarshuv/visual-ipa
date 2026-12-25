@@ -163,14 +163,20 @@ const btn=(k,i,t,on,off)=>`<button data-k="${k}" data-i="${i}" aria-pressed="${o
 const has=(m,p)=>TAB[m][p]&&TAB[m][p]!='-';
 // The consonant that a choice gives. If this place doesn't have that kind of sound, the first kind that it does have.
 const pick=({p,m,v})=>{if(!has(m,p))m=[2,0,1,3,4,5,6].find(x=>has(x,p));const c=TAB[m][p],both=c.length>1&&c[0]!='_';return {m,both,s:both?c[v]:c.find(x=>x!='_')}};
+const words=s=>{const f=FROM[s];return `<strong>[${s}]</strong><p>${EX[s]}</p>`+(f?`<p class="from">Start with <span>${sign(f[0])}[${f[0]}]</span>, but ${f[1]}. ${f[2]}.</p>`:`<p>${SAY[s]}.</p>`)};
 const build=focus=>{
   const {m,both,s}=pick(b);b.m=m;
   // Every button shows the sign you'd get by pressing it.
   const opt=(k,i,t,off)=>btn(k,i,(off?'<span class="none">–</span>':sign(pick({...b,[k]:i}).s))+t,i==b[k],off);
-  $('show').innerHTML=sign(s)+`<strong>[${s}]</strong><p>${EX[s]}</p><p>${SAY[s]}.</p>`;
+  // Centered on the place shape, not on the whole sign, so the shape stays put when a curl or cross sticks out.
+  const mid={m:12.5,ɱ:17,c:31,ɟ:31}[s]??SIGNS[s].w/2;
+  $('show').innerHTML=sign(s).replace(/viewBox="[^"]*"/,`viewBox="${mid-28} -3 56 56"`)+`<div>${words(s)}</div>`;
   $('pick').innerHTML=`<fieldset><legend>Where</legend><div class="opts">${PLACE.map((t,i)=>opt('p',i,t)).join('')}</div></fieldset><fieldset><legend>How</legend><div class="opts">${HOW.map((t,i)=>opt('m',i,t[0],!has(i,b.p))).join('')}</div></fieldset><fieldset><legend>Voice</legend><div class="opts">${both?opt('v',0,'Off')+opt('v',1,'On'):`<p>${s=='ʔ'?'The throat is shut, so there’s no voice to turn on.':'Normally voiced, so it doesn’t need a dot.'}</p>`}</div></fieldset>`;
   if(focus)$('pick').querySelector(focus)?.focus({preventScroll:true})};
 $('pick').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;b[t.dataset.k]=+t.dataset.i;build(`[data-k="${t.dataset.k}"][data-i="${t.dataset.i}"]`)});build();
+// Keep room for the longest description, so nothing moves when the sound changes.
+const room=()=>{const d=$('show').querySelector('div'),now=d.innerHTML;$('show').style.setProperty('--room','0');const h=Math.max(...TAB.flat(2).filter(c=>EX[c]).map(c=>{d.innerHTML=words(c);return d.offsetHeight}));d.innerHTML=now;$('show').style.setProperty('--room',h+'px')};
+room();document.fonts.ready.then(room);addEventListener('resize',room);
 
 /* ---- words ---- */
 $('wl').innerHTML=[['maɪ̯','my','[a] slides up to a weak [ɪ].'],['naʊ̯','now','[a] slides to a weak [ʊ], and the lips round.'],['jɛs','yes','y is only a weak [i], so it’s drawn as one.'],['wi','we','And w is a weak [u].'],['t͡ʃɪn','chin','An arc on top joins two signs into one sound.'],['ˈhæpi','happy','A dot over a vowel marks the stress.'],['naˈif','naïf (French)','No foot on either vowel, so it’s two syllables.'],['kæt','cat','And sometimes it’s just three signs in a row.']].map(([i,w,t])=>`<div>${M(i)}<h3>${w} [${i}]</h3><p>${t}</p></div>`).join('');
