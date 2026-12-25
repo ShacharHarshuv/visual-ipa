@@ -59,6 +59,7 @@ Version 0.3 has 39 consonants, 28 vowels and 4 glides. The goal is to cover ever
 - Retroflex sounds, such as [ʈ] in Hindi
 - Uvular and pharyngeal sounds, such as [q] and [ħ] in Arabic
 - Clicks, such as [ǃ] in Zulu
+- Secondary stress, [ˌ]
 
 Ideas and corrections are welcome, especially from linguists and language learners. Please [open an issue](https://github.com/ShacharHarshuv/visual-ipa/issues).
 

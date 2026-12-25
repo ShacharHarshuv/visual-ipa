@@ -90,7 +90,7 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 18px}dt{color:#b
 #copy{border:2px solid #5b929d;border-radius:10px}
 /* whole words */
 .words{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 32px}
-.words{text-align:center}.words+.go{justify-content:center;margin-top:28px}.words .m{display:block;font-size:52px;line-height:1.45;white-space:nowrap}.words p{color:var(--soft);font-size:16px}
+.words{text-align:center}#words h3{text-align:center}.words+h3{margin-top:36px}.words+.go{justify-content:center;margin-top:28px}.words .m{display:block;font-size:52px;line-height:1.45;white-space:nowrap}.words p{color:var(--soft);font-size:16px}
 /* tables */
 .scroll{overflow-x:auto;margin-bottom:48px}
 #all{margin-top:14px;text-align:center}#more{color:var(--soft);display:inline-flex;align-items:center;gap:8px;border-radius:10px}#more:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}#more svg{width:11px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s}#more[aria-expanded=true] svg{transform:rotate(180deg)}
@@ -126,6 +126,7 @@ footer{background:var(--deep);color:var(--pale);padding-block:32px;text-align:ce
 #practice{min-height:calc(100vh - 52px)}#practice{text-align:center}#practice h1{font-size:clamp(30px,4.4vw,46px);margin-bottom:12px}#practice .ans{margin-inline:auto}#say{justify-content:center}#why .cells{justify-content:center}#why .cells div{flex:0 1 190px}
 .try{margin-bottom:28px;text-align:center}#try{text-align:center}.try label{display:block;font-weight:700;margin-bottom:8px}.try p{color:var(--soft);margin-top:8px;max-width:none;overflow-wrap:anywhere}
 #try{display:block;width:100%;resize:none;overflow:hidden;font-size:clamp(40px,6vw,64px);line-height:1.5;padding:10px 20px;border:2px solid var(--line);border-radius:14px;background:var(--mid);color:inherit;overflow-wrap:anywhere}
-#consonants h3,#learn-vowels h3{text-align:center}.band h3+.lead{margin-bottom:20px}.duo{row-gap:20px}.ben{text-align:center}.ben .ex{justify-content:center}.ben p{margin-inline:auto;text-wrap:balance}#ex-alike{gap:36px}
+#consonants h3,#learn-vowels h3{text-align:center}#words .words h3{margin-bottom:4px}.band h3+.lead{margin-bottom:20px}.duo{row-gap:20px}.ben{text-align:center}.ben .ex{justify-content:center}.ben p{margin-inline:auto;text-wrap:balance}#ex-alike{gap:36px}
 @media(max-width:760px){nav{gap:13px;font-size:15px}nav a:first-child{padding-right:0}.duo>div:last-child{grid-column:1/-1}#why .cells{gap:20px 14px}#why .cells div{flex:1 1 90px}#marks td{padding-right:8px;white-space:normal}#marks td .m{font-size:30px;white-space:nowrap}#marks td:nth-child(2){white-space:nowrap}}
 h3,.steps p,.words p{text-wrap:balance}
+#stress .m{font-size:40px}@media(max-width:760px){#stress .m{font-size:min(32px,8vw)}}
