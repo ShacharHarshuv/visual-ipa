@@ -31,7 +31,7 @@
     <div><div class="ex" id="ex-alike"></div><h3>Similar sounds look similar</h3><p>[p], [b] and [m] are all made with the lips, so they share a shape.</p></div>
     <div><div class="ex" id="ex-rules"></div><h3>Learn just a few principles</h3><p>Tongue on the ridge + air stopped = [t]. Once you know the parts, you can understand a new sound without looking it up in a chart.</p></div>
     <div><div class="ex" id="ex-range"></div><h3>The full range of vowels</h3><p>Your tongue can stop anywhere, but IPA has a fixed set of vowel letters. Visual IPA can draw every vowel, even the ones in between.</p></div>
-    <div><div class="ex" id="ex-latin"></div><h3>Truly international</h3><p>In Latin IPA, [j] isn’t the j in “jam”. It’s the y in “yes”. Visual IPA has no Latin bias: it draws the mouth, which we all share.</p></div>
+    <div><div class="ex" id="ex-latin"></div><h3>Truly international</h3><p>Latin IPA is biased: it’s easier if you already know the Latin alphabet. Visual IPA draws the mouth, which we all share, so everyone starts from the same place.</p></div>
   </div>
 </section>
 
@@ -151,7 +151,7 @@ mark()}
 const fig=(g,c)=>`<figure>${g}<figcaption>${c}</figcaption></figure>`;
 $('ex-alike').innerHTML=[...'pbm'].map(c=>fig(sign(c),c)).join('');
 $('ex-rules').innerHTML=fig('<svg class="s" viewBox="-3 -3 56 56" aria-hidden="true"><path d="M0 50V0L50 50"/></svg>','ridge')+'<i>+</i>'+fig('<svg class="s" viewBox="-3 -3 56 56" aria-hidden="true"><path class="manner" d="M38 12L12 38M12 12L38 38"/></svg>','stop')+'<i>=</i>'+fig(sign('t'),'t');
-$('ex-latin').innerHTML=fig('<span class="lat">j</span>','Latin IPA')+'<i>→</i>'+fig(sign('j'),'Visual IPA');
+$('ex-latin').innerHTML=fig('<span class="lat">k</span>','Latin IPA')+'<i>→</i>'+fig(sign('k'),'Visual IPA');
 
 /* ---- consonant lessons ---- */
 const shape=(d,w=50)=>`<svg class="s" viewBox="-3 -3 ${w+6} 56" aria-hidden="true"><path d="${d}"/></svg>`;
