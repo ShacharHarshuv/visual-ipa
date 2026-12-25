@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Practice reading Visual IPA</title>
+<meta name="description" content="Read English words written in Visual IPA, and see how each sign is made.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Crect x='-20' y='-20' width='40' height='40' rx='8' fill='%230b5563'/%3E%3Cpath d='M-11 4A11 11 0 0 1 11 4M0-7V13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="preload" href="/fonts/VisualIPA.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+<nav aria-label="Sections"><a href="/">Visual IPA</a><a href="/#consonants">Consonants</a><a href="/#vowels">Vowels</a><a href="/practice" aria-current="page">Practice</a><a href="/#font">Font</a></nav>
+
+<section id="practice">
+  <h1>Can you read it?</h1>
+  <p class="lead">These are ordinary English words, in an American accent. Say the signs out loud, then pick the word.</p>
+  <span class="m" id="q"></span>
+  <div class="ans" id="ans"></div>
+  <div id="say" aria-live="polite"></div><div id="why"></div>
+</section>
+<footer><p>Visual IPA 0.3. The drawings, the font and this page are on <a href="https://github.com/ShacharHarshuv/visual-ipa">GitHub</a>.</p><p>Visual IPA is an independent project. It is not affiliated with the International Phonetic Association.</p></footer>
+
+<script src="/signs.js"></script>
+<script src="/sounds.js"></script>
+<script>
+/* ---- practice ---- */
+const Q=[['moon','mun','noon','mean','mood'],['sheep','ʃip','ship','cheap','sheet'],['ship','ʃɪp','sheep','chip','shop'],['cake','keɪ̯k','kick','take','cook'],['seven','ˈsɛvən','season','heaven','selfish'],['time','taɪ̯m','team','dime','tame'],['house','haʊ̯s','how','horse','hose'],['yes','jɛs','guess','use','yet'],['book','bʊk','back','boot','cook'],['thing','θɪŋ','thin','sing','think'],['that','ðæt','bat','than','hat'],['nose','noʊ̯z','news','knees','noise'],['red','ɹɛd','led','rid','bed'],['light','laɪ̯t','late','right','lied'],['jump','d͡ʒʌmp','chump','dump','jam'],['green','ɡɹin','grin','clean','cream'],['snow','snoʊ̯','slow','now','snore'],['window','ˈwɪndoʊ̯','winter','widow','wind'],['dish','dɪʃ','ditch','dig','wish'],['vision','ˈvɪʒən','fishing','version','visit'],['boy','bɔɪ̯','buy','bow','toy'],['happy','ˈhæpi','hippie','puppy','heavy'],['cheese','t͡ʃiz','jeans','keys','chess'],['zoo','zu','sue','do','shoe']];
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let deck=[Q[0],...mix(Q.slice(1))], n=0, right=0, seen=0;
+const ask=()=>{const q=deck[n%deck.length];$('q').textContent=q[1];$('why').innerHTML='';$('say').innerHTML=seen?`<span>${right} of ${seen} right</span>`:'';
+  $('ans').innerHTML=mix([q[0],...q.slice(2)]).map(w=>`<button>${w}</button>`).join('')};
+$('ans').addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.disabled)return;const q=deck[n%deck.length],ok=t.textContent==q[0];seen++;right+=ok;
+  for(const x of $('ans').children){x.disabled=true;if(x.textContent==q[0])x.className='yes';else if(x==t)x.className='no'}
+  $('say').innerHTML=`<span>${ok?'Yes!':'Not quite.'} It’s “${q[0]}” [${q[1]}]. ${right} of ${seen} right.</span><button class="btn" id="next">Next word</button>`;
+  $('why').innerHTML=`<div class="cells">${parts(q[1]).map(cell).join('')}</div>`;$('next').focus({preventScroll:true})});
+$('say').addEventListener('click',e=>{if(e.target.id=='next'){n++;if(n%deck.length==0)deck=mix(Q);ask();$('ans').firstChild.focus({preventScroll:true})}});ask();
+</script>
+</body>
+</html>

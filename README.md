@@ -34,7 +34,7 @@ A dot means that the voice is on: it turns [t] into [d].
 
 **Vowels** have an arc for the tongue, which moves the way your tongue does. A small circle on the left means the lips are rounded.
 
-[Learn Visual IPA](https://visualipa.org/#consonants), with examples, practice and an interactive vowel chart.
+[Learn Visual IPA](https://visualipa.org/#consonants), with examples and an interactive vowel chart, or [practice reading](https://visualipa.org/practice).
 
 ## Using the font
 
@@ -54,7 +54,7 @@ You type ordinary IPA, and the font shows it as Visual IPA. The text underneath 
 
 ## Work in progress
 
-Version 1.3 has 39 consonants, 28 vowels and 4 glides. The goal is to cover every sound in IPA. These don't have signs yet, so the font shows them as normal IPA letters:
+Version 0.3 has 39 consonants, 28 vowels and 4 glides. The goal is to cover every sound in IPA. These don't have signs yet, so the font shows them as normal IPA letters:
 
 - Retroflex sounds, such as [ʈ] in Hindi
 - Uvular and pharyngeal sounds, such as [q] and [ħ] in Arabic
@@ -64,7 +64,7 @@ Ideas and corrections are welcome, especially from linguists and language learne
 
 ## What's in this repository
 
-- `index.html`: the website. There is no build step.
+- `index.html`: the main page of the website, and `practice/index.html`: the practice page. They share `style.css` and `sounds.js`. There is no build step.
 - `font/build.py`: the drawings of all the signs. It makes the font, `signs.js` (the drawings the website uses) and the pictures on this page.
 - `fonts/`: the Visual IPA font, and Andika, the website's text font, by SIL ([SIL Open Font License](fonts/Andika-LICENSE.txt)).
 

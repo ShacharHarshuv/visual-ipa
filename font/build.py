@@ -16,7 +16,7 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.svgLib.path import parse_path
 
-NAME, VERSION = 'Visual IPA', '1.300'
+NAME, VERSION = 'Visual IPA', '0.300'
 FILE = NAME.replace(' ', '')
 H, SCALE, STROKE, BEARING = 50, 14, 4.8, 6.5
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
@@ -296,6 +296,7 @@ fb.setupGlyf(glyphs)
 glyf = fb.font['glyf']
 fb.setupHorizontalMetrics({n: (u(widths[n]), getattr(glyf[n], 'xMin', 0) or 0) for n in order})
 fb.setupHorizontalHeader(ascent=1050, descent=-400)
+fb.updateHead(fontRevision=float(VERSION))
 fb.setupNameTable(dict(familyName=NAME, styleName='Regular', uniqueFontIdentifier=f'{FILE}-{VERSION}', fullName=NAME,
                        psName=f'{FILE}-Regular', version=f'Version {VERSION}',
                        description='A new way to write IPA, with signs that draw the mouth. Type IPA as usual.'))
