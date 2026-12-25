@@ -1,6 +1,6 @@
 # Visual IPA
 
-**A new way to write the International Phonetic Alphabet, with signs that draw your mouth.**
+**An alternative to the International Phonetic Alphabet (IPA), with signs that show you how to make the sound.**
 
 [**visualipa.org**](https://visualipa.org) · [Download the font](https://github.com/ShacharHarshuv/vowel-chart/raw/main/fonts/VisualIPA.ttf)
 
@@ -34,7 +34,7 @@ A dot means that the voice is on: it turns [t] into [d].
 
 **Vowels** have an arc for the tongue, which moves the way your tongue does. A small circle on the left means the lips are rounded.
 
-[Learn to read it](https://visualipa.org/#consonants), with examples, practice and an interactive vowel chart.
+[Learn Visual IPA](https://visualipa.org/#consonants), with examples, practice and an interactive vowel chart.
 
 ## Using the font
 
