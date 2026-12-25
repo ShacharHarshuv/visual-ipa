@@ -86,8 +86,8 @@
   <h2>Type Latin IPA, see Visual IPA</h2>
   <p class="lead">Visual IPA is an ordinary font. The text underneath stays standard IPA, so you can search it, copy it and switch back at any time.</p>
   <div class="try"><label for="try">Type or paste IPA here</label><textarea id="try" class="m" rows="1" autocomplete="off" autocapitalize="off" spellcheck="false">həˈloʊ̯ wɝld</textarea><p>The text underneath is still <span id="try-l"></span></p></div>
+  <div class="go"><a class="btn" href="fonts/VisualIPA.ttf" download>Download for your computer (TTF)</a><a class="btn alt" href="fonts/VisualIPA.woff2" download>For websites (WOFF2)</a></div>
   <div class="two-col"><div>
-    <div class="go" style="margin:0 0 28px"><a class="btn" href="fonts/VisualIPA.ttf" download>Download for your computer (TTF)</a><a class="btn alt" href="fonts/VisualIPA.woff2" download>For websites (WOFF2)</a></div>
     <h3>On your computer</h3><p>Open the TTF file and install it. Then pick Visual IPA in your font menu and type or paste IPA. If you don’t have an IPA keyboard, <a href="https://ipa.typeit.org/">TypeIt</a> is a free one that runs in the browser.</p>
     <h3>On a website</h3><pre><code>@font-face {
   font-family: "Visual IPA";
@@ -150,7 +150,7 @@ mark()}
 /* ---- benefits ---- */
 const fig=(g,c)=>`<figure>${g}<figcaption>${c}</figcaption></figure>`;
 $('ex-alike').innerHTML=[...'pbm'].map(c=>fig(sign(c),c)).join('');
-$('ex-rules').innerHTML=fig('<svg class="s" viewBox="-3 -3 56 56" aria-hidden="true"><path d="M0 50V0L50 50"/></svg>','ridge')+'<i>+</i>'+fig('<svg class="s" viewBox="-3 -3 56 56" aria-hidden="true"><path class="manner" d="M38 12L12 38M12 12L38 38"/></svg>','stop')+'<i>=</i>'+fig(sign('t'),'t');
+$('ex-rules').innerHTML=fig('<svg class="s" viewBox="-3 -3 56 56" aria-hidden="true"><path d="M0 50V0L50 50"/></svg>','ridge')+'<i>+</i>'+fig('<svg class="s" viewBox="9 -3 32 56" aria-hidden="true"><path class="manner" d="M38 12L12 38M12 12L38 38"/></svg>','stop')+'<i>=</i>'+fig(sign('t'),'t');
 $('ex-latin').innerHTML=fig('<span class="lat">k</span>','Latin IPA')+'<i>→</i>'+fig(sign('k'),'Visual IPA');
 
 /* ---- consonant lessons ---- */
