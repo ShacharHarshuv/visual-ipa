@@ -25,13 +25,13 @@ Object.assign(SAY,{j:'A quick, weak [i]',w:'A quick, weak [u]',ɥ:'A quick, weak
 const MK={'\u032F':'weak, so it glides','\u0303':'through the nose too','\u0325':'voice off','\u030A':'voice off','\u0329':'forms its own syllable','ː':'long','\u032A':'on the teeth','\u031A':'not released'};
 const split=t=>t.normalize('NFD').replace(/c\u0327/g,'ç').match(/[ˈˌ.]|(?:[^\s\p{M}]\p{M}*[\u0361\u035C]\p{M}*)?[^\s\p{M}]\p{M}*[ːˑ˞ʰʷʲˠˤⁿˡ]*/gu)||[];
 // The font puts stress on the vowel, so its cell gets it too: the first full vowel after the mark.
-const parts=t=>{const o=[];let on=false;for(const c of split(t)){if(c=='ˈ'||c=='ˌ'){on=c=='ˈ';continue}
-  const core=/^[iyɨʉɯuɪʏʊeøɘɵɤoəɛœɜɞʌɔæɐaɶɑɒɚɝ]/.test(c)&&!c.includes('\u032F')||c.includes('\u0329');o.push(on&&core?'ˈ'+c:c);if(core)on=false}return o};
+const parts=t=>{const o=[];let on='';for(const c of split(t)){if(c=='ˈ'||c=='ˌ'){on=c;continue}
+  const core=/^[iyɨʉɯuɪʏʊeøɘɵɤoəɛœɜɞʌɔæɐaɶɑɒɚɝ]/.test(c)&&!c.includes('\u032F')||c.includes('\u0329');o.push(core?on+c:c);if(core)on=''}return o};
 // The letter, and what it means in words
-const about=t=>{const hit=t[0]=='ˈ'&&t.length>1;if(hit)t=t.slice(1);
+const about=t=>{const hit=t.length>1&&{ˈ:'stressed',ˌ:'lightly stressed'}[t[0]];if(hit)t=t.slice(1);
   const k=[...t].filter(c=>!/[\p{M}ːˑ˞ʰʷʲˠˤⁿˡ]/u.test(c)); let d;
   if(k.length>1)d=`[${k[0]}] and [${k[1]}] as one sound`; else{d=SAY[k[0]]||'Not drawn yet, so you see the IPA letter';if(SAY[k[0]])for(const c of t.slice(k[0].length))if(MK[c])d+='; '+MK[c]}
-  if(hit)d+='; stressed';
+  if(hit)d+='; '+hit;
   return [t,d]};
 const cell=t=>{const [l,d]=about(t);return `<div>${M(t)}<b>[${l}]</b><i>${d}</i></div>`};
 // Sounds English doesn't have: the sound to start from, what to change, and what that changes in the sign.

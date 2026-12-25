@@ -90,8 +90,11 @@
   <p class="lead">Write the signs left to right. When two vowels share one syllable, the weaker one stands on a small foot.</p>
   <div class="words" id="wl"></div>
   <h3>A dot over a vowel marks the stress</h3>
-  <p class="lead">Stress is the syllable you say the strongest, and it can change the word. Latin IPA puts [ˈ] before the syllable. Visual IPA puts the dot on the vowel itself. Secondary stress, the lighter kind that Latin IPA writes [ˌ], isn’t supported yet.</p>
+  <p class="lead">Stress is the syllable you say the strongest, and it can change the word. Latin IPA puts [ˈ] before the syllable. Visual IPA puts the dot on the vowel itself.</p>
   <div class="words" id="stress"></div>
+  <h3>An empty circle marks lighter stress</h3>
+  <p class="lead">Longer words can have a second, lighter stress. Latin IPA writes this secondary stress as [ˌ].</p>
+  <div class="words" id="light"></div>
   <div class="go"><a class="btn" href="/practice">Practice reading</a></div>
 </section>
 
@@ -109,10 +112,10 @@
 .phonetic {
   font-family: "Visual IPA", sans-serif;
 }</code></pre>
-    <h3 id="planned">Not supported yet</h3><p>Version 0.3 has 39 consonants, 28 vowels and 4 glides. The goal is to cover every sound in IPA. These don’t have signs yet:</p><ul><li>Retroflex sounds, such as [ʈ] in Hindi</li><li>Uvular and pharyngeal sounds, such as [q] and [ħ] in Arabic</li><li>Clicks, such as [ǃ] in Zulu</li><li>Secondary stress, [ˌ]</li></ul><p>Until then, they show up as normal IPA letters, so nothing goes missing.</p>
+    <h3 id="planned">Not supported yet</h3><p>Version 0.3 has 39 consonants, 28 vowels and 4 glides. The goal is to cover every sound in IPA. These don’t have signs yet:</p><ul><li>Retroflex sounds, such as [ʈ] in Hindi</li><li>Uvular and pharyngeal sounds, such as [q] and [ħ] in Arabic</li><li>Clicks, such as [ǃ] in Zulu</li></ul><p>Until then, they show up as normal IPA letters, so nothing goes missing.</p>
     <p>It’s easiest to read at 20 pixels or larger.</p>
   </div><div>
-    <h3>IPA’s own marks still work</h3><p>Visual IPA’s shapes stay clear of the marks IPA adds to letters, so you can keep using them. Stress is the exception: you type IPA’s [ˈ] before the syllable, and the font shows it as a dot over the vowel.</p>
+    <h3>IPA’s own marks still work</h3><p>Visual IPA’s shapes stay clear of the marks IPA adds to letters, so you can keep using them. Stress is the exception: you type IPA’s [ˈ] or [ˌ] before the syllable, and the font puts a dot or an empty circle over the vowel.</p>
     <table id="marks"><tbody></tbody></table>
   </div></div>
 </section>
@@ -125,7 +128,7 @@
 /* ---- headline ---- */
 {const TAGS=[['An alphabet that shows you how to make the sound','ən ˈælfəbɛt ðət ʃoʊ̯z ju haʊ̯ tə meɪ̯k ðə saʊ̯nd'],['A phonetic alphabet that truly describes the sounds','ə fəˈnɛtɪk ˈælfəbɛt ðət ˈtɹuli dɪˈskɹaɪ̯bz ðə saʊ̯ndz'],['See where your tongue goes','si wɛɹ jɚ tʌŋ ɡoʊ̯z']];
 // One cell per sound. IPA has the stress mark before the syllable; Visual IPA has it on the vowel.
-const cells=(w,n)=>{const v=parts(w);let hit='';let i=0;return split(w).map(c=>{if(c=='ˈ'){hit=c;return ''}const h=`<span class="c" style="--i:${n.i++}"><span class="l">${hit}${c}</span>${M(v[i++])}</span>`;hit='';return h}).join('')};
+const cells=(w,n)=>{const v=parts(w);let hit='';let i=0;return split(w).map(c=>{if(c=='ˈ'||c=='ˌ'){hit=c;return ''}const h=`<span class="c" style="--i:${n.i++}"><span class="l">${hit}${c}</span>${M(v[i++])}</span>`;hit='';return h}).join('')};
 $('tags').innerHTML=TAGS.map(([e,p])=>{const n={i:0};return `<div class="en">${e.split(' ').map((w,i)=>`<span style="--i:${i}">${w}</span>`).join('')}</div><div class="ph">${p.split(' ').map(w=>`<span class="w">${cells(w,n)}</span>`).join('')}</div>`}).join('');
 const L=[...$('tags').children],N=TAGS.map((_,k)=>L[2*k+1].querySelectorAll('.c').length),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let k=0,p=0,T;
 const show=()=>{clearTimeout(T);L.forEach((d,j)=>{const me=j>>1==k;d.className=j%2?'ph'+(me&&p?' p'+p:''):'en'+(me&&!p?' on':'')});
@@ -203,6 +206,7 @@ room();document.fonts.ready.then(room);addEventListener('resize',room);
 const word=([i,w,t])=>`<div>${M(i)}<h3>${w} [${i}]</h3><p>${t}</p></div>`;
 $('wl').innerHTML=[['maɪ̯','my','[a] slides up to a weak [ɪ].'],['naʊ̯','now','[a] slides to a weak [ʊ], and the lips round.'],['jɛs','yes','y is only a weak [i], so it’s drawn as one.'],['wi','we','And w is a weak [u].'],['t͡ʃɪn','chin','An arc on top joins two signs into one sound.'],['ˈhæpi','happy','A dot over a vowel marks the stress.'],['naˈif','naïf (French)','No foot on either vowel, so it’s two syllables.'],['kæt','cat','And sometimes it’s just three signs in a row.']].map(word).join('');
 $('stress').innerHTML=[['ˈɪnsaɪ̯t','insight','Stress on the first vowel.'],['ɪnˈsaɪ̯t','incite','The same sounds, stress on the second.'],['ˈbɪloʊ̯','billow (American)','First vowel again.'],['bɪˈloʊ̯','below (American)','And the second.']].map(word).join('');
+$('light').innerHTML=[['ˌsɪksˈtin','sixteen','Lighter stress first, then the main one.'],['ˌd͡ʒæpəˈniz','Japanese','Light, none, main.']].map(word).join('');
 
 /* ---- try the font ---- */
 const typed=()=>{const t=$('try');$('try-l').textContent=t.value.trim()||'empty';t.style.height='auto';t.style.height=t.scrollHeight+4+'px'};

@@ -16,7 +16,7 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.svgLib.path import parse_path
 
-NAME, VERSION = 'Visual IPA', '0.300'
+NAME, VERSION = 'Visual IPA', '0.301'
 FILE = NAME.replace(' ', '')
 H, SCALE, STROKE, BEARING = 50, 14, 4.8, 6.5
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
@@ -224,9 +224,11 @@ for c in (0x20, 0xA0): put(c, TTGlyphPen(None).glyph(), 25)
 for c in (0x200B, 0x200C, 0x200D): put(c, TTGlyphPen(None).glyph(), 0)
 put(0x25CC, to_glyph(union([disc(20 + 16 * math.cos(a * math.pi / 5), 25 + 16 * math.sin(a * math.pi / 5), 2.2) for a in range(10)]), 5), 50)
 
-# Stress: the IPA mark before a syllable becomes a dot over its vowel. Lighter stress isn't shown.
+# Stress: the IPA mark before a syllable becomes a dot over its vowel, and secondary stress an empty circle.
 g = TTGlyphPen(None); disc(0, -5, 4.2).draw(TransformPen(Cu2QuPen(g, 1.0), (SCALE, 0, 0, -SCALE, 0, 0)))
 glyphs['stress'] = g.glyph(); widths['stress'] = 0
+g = TTGlyphPen(None); op(disc(0, -5.8, 5), disc(0, -5.8, 2.5), pathops.PathOp.DIFFERENCE).draw(TransformPen(Cu2QuPen(g, 1.0), (SCALE, 0, 0, -SCALE, 0, 0)))
+glyphs['stress2'] = g.glyph(); widths['stress2'] = 0
 glyphs['nostress'] = TTGlyphPen(None).glyph(); widths['nostress'] = 0
 VOW = [uni(c) for v in VOWELS for c in v[:2] if c]
 CONS = [uni(c) for c in signs if uni(c) not in VOW]
@@ -256,15 +258,17 @@ core = VOW + [n + '.syl' for n in CONS]
 skip = CONS + [n + '.weak' for n in VOW] + [uni(c) for c in 'ʰʷʲˠˤⁿˡ']
 fea.insert(2, f"@CORE = [{J(core)}];\n@SKIP = [{J(skip)}];")
 fea.insert(3, 'lookup put { ' + J(f'sub {n} by {n} stress;' for n in core) + ' } put;')
+fea.insert(4, 'lookup put2 { ' + J(f'sub {n} by {n} stress2;' for n in core) + ' } put2;')
 fea.append('lookup move { lookupflag IgnoreMarks;')
-for n in range(7): fea.append(f"sub {uni('ˈ')} {'@SKIP ' * n}@CORE' lookup put;")
+for m, l in (('ˈ', 'put'), ('ˌ', 'put2')):
+    for n in range(7): fea.append(f"sub {uni(m)} {'@SKIP ' * n}@CORE' lookup {l};")
 fea.append('} move;\nlookup hide { lookupflag IgnoreMarks;')
 for n in range(7): fea.append(f"sub [{uni('ˈ')} {uni('ˌ')}]' {'@SKIP ' * n}@CORE by nostress;")
 fea.append('} hide;')
 fea.append('} ccmp;')
 names = lambda chars: '[' + ' '.join(uni(c) + (' ' + uni(c) + '.syl' if uni(c) in CONS else ' ' + uni(c) + '.weak') for c in sorted(chars)) + ']'
 fea.append(f'feature kern {{ lookupflag IgnoreMarks; pos {names(RIGHT_UPRIGHT)} {names(LEFT_UPRIGHT)} {u(7)}; }} kern;')
-fea.append('markClass stress <anchor 0 0> @stress;')
+fea.append('markClass [stress stress2] <anchor 0 0> @stress;')
 fea.append('feature mark {')
 for ch, s in signs.items():
     x = s['x'] if s['x'] is not None else s['w'] / 2        # vowel marks follow the line
@@ -281,11 +285,11 @@ for kind, step in (('above', 13), ('below', -14)):
     fea.append(f'lookup {kind}s {{ lookupflag MarkAttachmentType @{kind};')
     for c in same: fea.append(f'pos mark {uni(c)} <anchor 0 {u(step)}> mark @{kind};')
     fea.append(f'}} {kind}s;')
-fea.append('lookup overstress { ' + f'pos mark stress <anchor 0 {u(13)}> mark @above;' + ' } overstress;')
-fea.append('lookup feet { ' + f'pos mark uni032F <anchor 0 {u(-14)}> mark @below;' + ' } feet;')
+fea.append('lookup overstress { lookupflag 0; ' + f'pos mark [stress stress2] <anchor 0 {u(14)}> mark @above;' + ' } overstress;')
+fea.append('lookup feet { lookupflag 0; ' + f'pos mark uni032F <anchor 0 {u(-14)}> mark @below;' + ' } feet;')
 fea.append('} mkmk;')
 bases = [uni(c) for c in signs] + [n + '.weak' for n in VOW] + [n + '.syl' for n in CONS] + ['uni25CC']
-fea.append(f"table GDEF {{ GlyphClassDef [{' '.join(bases)}], , [{' '.join(uni(c) for c in marks)} stress], ; }} GDEF;")
+fea.append(f"table GDEF {{ GlyphClassDef [{' '.join(bases)}], , [{' '.join(uni(c) for c in marks)} stress stress2], ; }} GDEF;")
 
 # ---------------------------------------------------------------- font files
 order = list(glyphs)
