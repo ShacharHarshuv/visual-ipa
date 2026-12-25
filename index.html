@@ -208,12 +208,6 @@ footer{background:var(--deep);color:var(--pale);padding-block:32px}
   <div class="words" id="wl"></div>
 </section>
 
-<section id="tables" class="band">
-  <h2>All the vowels</h2>
-  <p class="lead">In each pair, the second sign has rounded lips: the small circle on the left.</p>
-  <div class="scroll" tabindex="0" role="region" aria-label="Vowel table" style="margin:0"><table class="ref-t" id="vt"></table></div>
-</section>
-
 <section id="practice">
   <h2>Can you read it?</h2>
   <p class="lead">These are ordinary English words, in an American accent. Say the signs out loud, then pick the word.</p>
@@ -353,8 +347,6 @@ $('wl').innerHTML=[['maɪ̯','my','[a] slides up to a weak [ɪ].'],['naʊ̯','no
 /* ---- tables ---- */
 const one=c=>`<div>${M(c)}${c}</div>`, td=a=>a=='-'?'<td class="no"></td>':`<td>${a?`<div class="two">${a.filter(c=>c&&c!='_').map(one).join('')}</div>`:''}</td>`;
 $('ct').innerHTML=`<thead><tr><th></th>${PLACE.map(p=>`<th scope="col">${p}</th>`).join('')}</tr></thead><tbody>${TAB.map((r,m)=>`<tr><th scope="row">${HOW[m][0]}<small>${HOW[m][1]}</small></th>${r.map(td).join('')}</tr>`).join('')}</tbody>`;
-const col=x=>x.includes('front')?0:x.includes('back')?2:1;
-$('vt').innerHTML=`<thead><tr><th></th><th scope="col">Front</th><th scope="col">Central</th><th scope="col">Back</th></tr></thead><tbody>${Object.keys(HT).map(h=>`<tr><th scope="row">${h[0].toUpperCase()+h.slice(1)}<small>tongue ${HT[h]}</small></th>${[0,1,2].map(i=>td(V.find(v=>v[3]==h&&col(v[2])==i)?.slice(0,2)||0)).join('')}</tr>`).join('')}</tbody>`;
 $('marks').tBodies[0].innerHTML=[['n̥','Voice off'],['ã','Through the nose'],['n̩','Forms its own syllable'],['t̪','Tongue on the teeth'],['e̞','Tongue a little lower'],['iː','Long'],['á à â','Tones'],['d͡ʒ','Two signs, one sound']].map(([i,t])=>`<tr><td>${M(i)}</td><td>[${i}]</td><td>${t}</td></tr>`).join('');
 
 /* ---- practice ---- */
