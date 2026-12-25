@@ -69,16 +69,18 @@ svg.s{overflow:visible;fill:none;stroke:currentColor;stroke-width:4.8;stroke-lin
 /* consonant lessons */
 .band{background:var(--band)}
 .steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:28px;margin-bottom:52px}
-.steps{text-align:center}.steps .s{height:84px;max-width:100%;display:block;margin:0 auto 14px}.steps .eg{color:var(--ink);margin-bottom:6px}.steps p{color:var(--soft);font-size:16px}
+.steps{text-align:center;row-gap:0;margin-bottom:24px}.steps>div{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;padding-bottom:28px}.steps .s{height:84px;max-width:100%;display:block;margin:0 auto 14px}.steps .eg{color:var(--ink);margin-bottom:6px}.steps p{color:var(--soft);font-size:16px}
 .dim .place{opacity:.3}
-.build{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);background:var(--bg);border-radius:18px;overflow:hidden}
+.duo{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px}.duo>div{display:flex;justify-content:center;gap:16px;text-align:center}.duo .s{height:62px;width:auto;display:block;margin:0 auto 12px}.duo span{display:block;color:var(--soft);font-size:16px}
+.build{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);background:var(--band);border-radius:18px;overflow:hidden}
 .show{background:var(--field);color:#fff;padding:32px;display:flex;flex-direction:column;justify-content:center;--manner:#ff9068;--voice:#74d3ff}
 .show .s{height:clamp(130px,17vw,200px);max-width:100%;margin:10px auto 34px;display:block}
 .show strong{font-size:24px}.show p{color:var(--pale)}
 .pick{padding:clamp(18px,3vw,36px);display:grid;gap:20px}
 fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:700;margin-bottom:8px}
-.opts{display:flex;flex-wrap:wrap;gap:8px}.opts button{border-radius:10px;background:var(--band)}
-.opts [aria-pressed=true]{background:var(--ink);color:var(--bg)}.opts button:disabled{opacity:.38;cursor:not-allowed;text-decoration:line-through}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}.opts button{border-radius:10px;background:var(--bg);display:grid;justify-items:center;align-content:end;gap:8px;padding:12px 4px 8px;font-size:15px;line-height:1.25}.opts p{grid-column:1/-1}
+.opts .s,.opts .none{height:40px;width:auto;display:block}
+.opts [aria-pressed=true]{background:var(--ink);color:var(--bg);--manner:light-dark(#ff9068,#d8430f);--voice:light-dark(#74d3ff,#006fae)}.opts button:disabled{opacity:.4;cursor:not-allowed}
 /* vowel chart */
 #vowels{padding-inline:0;padding-bottom:0}#vowels>.head{padding-inline:max(5vw,16px,calc(50vw - 480px))}
 .vc{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
@@ -106,6 +108,7 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 18px}dt{color:#b
 .words .m{display:block;font-size:52px;line-height:1.45;white-space:nowrap}.words p{color:var(--soft);font-size:16px}
 /* tables */
 .scroll{overflow-x:auto;margin-bottom:48px}
+#all{margin-top:28px}#all summary{cursor:pointer;list-style:none;margin-inline:auto;width:fit-content}#all summary::-webkit-details-marker{display:none}#all[open] summary{margin-bottom:24px}#all[open] summary span:first-child,#all:not([open]) summary span+span{display:none}#all p{color:var(--soft);margin-bottom:12px}#all .scroll{margin:20px 0 0}
 .ref-t{border-collapse:collapse;width:100%;min-width:880px;table-layout:fixed}
 .ref-t th{font-weight:400;text-align:left;padding:8px 10px 8px 0;vertical-align:bottom;line-height:1.3}.ref-t tbody th{width:150px;vertical-align:middle}.ref-t th small{display:block;color:var(--soft);font-size:14px}
 .ref-t thead th{text-align:center;padding-inline:4px}.ref-t thead th:first-child{width:150px}
@@ -130,13 +133,13 @@ footer{background:var(--deep);color:var(--pale);padding-block:32px}
 @media(max-width:1000px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}#parts,.words{grid-template-columns:1fr 1fr}}
 @media(max-width:360px){.cap{min-height:6.4em!important}}
 @media(max-width:760px){.ben{grid-template-columns:minmax(0,1fr)}.ex{margin-bottom:12px}.cap{min-height:4.8em;font-size:17px;margin-bottom:6px}.about,.two-col,.build{grid-template-columns:minmax(0,1fr)}
-.steps{grid-template-columns:1fr 1fr}.ans{grid-template-columns:1fr 1fr}nav{gap:18px}.words .m{font-size:42px}
+.steps,.duo{grid-template-columns:1fr 1fr}.ans{grid-template-columns:1fr 1fr}nav{gap:18px}.words .m{font-size:42px}
 .vc{display:flex;flex-direction:column}.glyph{order:-1;padding-block:14px;gap:12px}#big{height:170px}dl{font-size:15px}.cells{min-height:0}.cells .m{font-size:78px}.cells div{flex-basis:100px}}
 @media(min-width:761px){#vowels{padding-bottom:clamp(44px,6vw,88px)}.vc{margin-inline:max(5vw,16px,calc(50vw - 480px));gap:28px}.vc>:first-child{padding-left:0;padding-right:0}.glyph{border-radius:16px;padding-inline:24px}dl{font-size:16px;grid-template-columns:auto 1fr!important}}
 </style>
 </head>
 <body>
-<nav aria-label="Sections"><a href="#top">Visual IPA</a><a href="#consonants">Consonants</a><a href="#vowels">Vowels</a><a href="#tables">Tables</a><a href="#practice">Practice</a><a href="#font">Font</a></nav>
+<nav aria-label="Sections"><a href="#top">Visual IPA</a><a href="#consonants">Consonants</a><a href="#vowels">Vowels</a><a href="#practice">Practice</a><a href="#font">Font</a></nav>
 
 <section id="top">
   <div class="in">
@@ -167,8 +170,18 @@ footer{background:var(--deep);color:var(--pale);padding-block:32px}
   <p class="lead">Here on the ridge shape. The same changes work on the others.</p>
   <div class="steps" id="manners"></div>
   <h3>A dot means your voice is on</h3>
-  <p class="lead">Put a hand on your throat and say “sss”, then “zzz”. The buzz is the dot. Only stops and air sounds need it: [m], [l] and [ɹ] are normally voiced anyway.</p>
+  <p class="lead">Put a hand on your throat and say “sss”, then “zzz”. The buzz is the dot. In each pair here, your mouth does the same thing and only the voice changes. Only stops and air sounds need it: [m], [l] and [ɹ] are normally voiced anyway.</p>
+  <div class="duo" id="duo"></div>
+</section>
+
+<section id="build">
+  <h2>Build any consonant</h2>
+  <p class="lead">Pick where the sound is made, how the air gets out and whether your voice is on. Each button shows the sign you’ll get.</p>
   <div class="build"><div class="show" id="show" aria-live="polite"></div><div class="pick" id="pick"></div></div>
+  <details id="all"><summary class="btn"><span>Show all consonants</span><span>Hide all consonants</span></summary>
+  <p>Each cell has the Visual IPA sign with its Latin IPA letter below. Shaded cells are sounds IPA considers impossible to make. More sounds, such as [ʈ], [q], [ħ] and [ǃ], are <a href="#planned">coming next</a>.</p>
+  <p>Looking for [j], [w], [ɥ] or [ɰ]? They’re the weak vowels [i̯], [u̯], [y̯] and [ɯ̯], so they’re drawn as vowels on a foot.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Consonant table"><table class="ref-t" id="ct"></table></div></details>
 </section>
 
 <section id="vowels">
@@ -196,10 +209,8 @@ footer{background:var(--deep);color:var(--pale);padding-block:32px}
 </section>
 
 <section id="tables" class="band">
-  <h2>All the signs</h2>
-  <p class="lead">Each cell shows the Visual IPA sign with its Latin IPA letter below. Shaded cells are sounds IPA considers impossible to make. More sounds, such as [ʈ], [q], [ħ] and [ǃ], are <a href="#planned">coming next</a>.</p>
-  <h3>Consonants</h3><p class="lead" style="margin-bottom:12px">Looking for [j], [w], [ɥ] or [ɰ]? They’re the weak vowels [i̯], [u̯], [y̯] and [ɯ̯], so they’re drawn as vowels on a foot.</p><div class="scroll" tabindex="0" role="region" aria-label="Consonant table"><table class="ref-t" id="ct"></table></div>
-  <h3>Vowels</h3><p class="lead">In each pair, the second sign has rounded lips: the small circle on the left.</p>
+  <h2>All the vowels</h2>
+  <p class="lead">In each pair, the second sign has rounded lips: the small circle on the left.</p>
   <div class="scroll" tabindex="0" role="region" aria-label="Vowel table" style="margin:0"><table class="ref-t" id="vt"></table></div>
 </section>
 
@@ -244,7 +255,7 @@ const sign=(c,cls='')=>{const g=SIGNS[c];return `<svg class="s ${cls}" viewBox="
 /* ---- the sounds ---- */
 const PLACE=['Lips','Lip + teeth','Tongue + teeth','Ridge','Behind ridge','Palate','Velum','Throat'];
 const AT=['at the lips','with the lower lip on the upper teeth','with the tongue on the teeth','with the tongue on the ridge behind the teeth','with the tongue just behind the ridge','with the tongue on the palate','with the back of the tongue on the velum','in the throat'];
-const HOW=[['Stop','cross','Air stopped'],['Nasal','curl','Air through the nose'],['Fricative','short line','Air squeezed through'],['Approximant','gap','Close, but not touching'],['Lateral','nothing added','Air around the sides of the tongue'],['Tap','short second line','One quick tap'],['Trill','doubled','Trilled']];
+const HOW=[['Stop','cross','Air stopped'],['Nasal','curl','Air through the nose'],['Fricative','short line','Air squeezed through'],['Approximant','gap','Close, but not touching'],['Lateral','nothing added','Air around the sides of the tongue'],['Tap','short double','One quick tap'],['Trill','doubled','Trilled']];
 // rows: manner; columns: place; "plain voiced", "-" for a sound IPA considers impossible
 const TAB=['p b|||t d||c ɟ|k ɡ|ʔ','_ m|_ ɱ||_ n||_ ɲ|_ ŋ|-','ɸ β|f v|θ ð|s z|ʃ ʒ|ç ʝ|x ɣ|h ɦ','|_ ʋ||_ ɹ||||-','-|-||_ l||_ ʎ|_ ʟ|-','|_ ⱱ||_ ɾ|||-|-','_ ʙ|||_ r|||-|-'].map(r=>r.split('|').map(c=>c=='-'?c:c?c.split(' '):0));
 const EX={p:'p in “pen”',b:'b in “bad”',t:'t in “tea”',d:'d in “day”',c:'ty in Hungarian “tyúk”',ɟ:'gy in Hungarian “gyár”',k:'c in “cat”',ɡ:'g in “go”',ʔ:'the catch in the middle of “uh-oh”',m:'m in “man”',ɱ:'m in “symphony”',n:'n in “no”',ɲ:'ñ in Spanish “año”',ŋ:'ng in “sing”',ɸ:'like blowing out a candle',β:'a soft, buzzing b with the lips barely open',f:'f in “fan”',v:'v in “van”',θ:'th in “thin”',ð:'th in “this”',s:'s in “see”',z:'z in “zoo”',ʃ:'sh in “she”',ʒ:'s in “vision”',ç:'ch in German “ich”',ʝ:'y in “yes”, with a buzz',x:'ch in Scottish “loch”',ɣ:'γ in Greek “γάλα”',h:'h in “hat”',ɦ:'h in “ahead”, for many speakers',ʋ:'between v and w',ɹ:'r in “red”',l:'l in “leg”',ʎ:'gl in Italian “figlio”',ʟ:'an l made with the back of the tongue; very rare',ⱱ:'a quick flick of the lower lip; rare',ɾ:'t in American “city”',r:'rr in Spanish “perro”',ʙ:'like “brrr” with the lips'};
@@ -320,15 +331,19 @@ $('ex-latin').innerHTML=fig('<span class="lat">j</span>','Latin IPA')+'<i>→</i
 /* ---- consonant lessons ---- */
 const shape=(d,w=50)=>`<svg class="s" viewBox="-3 -3 ${w+6} 56" aria-hidden="true"><path d="${d}"/></svg>`;
 $('places').innerHTML=[['M25 0A25 25 0 0 0 25 50','Lips','Soft and round.','[p] in “pen”',25],['M34 0L0 34M9 25A25 25 0 0 0 34 50','Lip + teeth','The upper teeth reach over the lower lip.','[f] in “fan”',34],['M25 0L0 25L25 50','Teeth','Hard and sharp. The tongue touches them.','[θ] in “thin”',25],['M0 50V0L50 50','Ridge','The tongue goes up at the front, just behind the teeth.','[t] in “tea”'],['M0 50L25 0L50 50','Palate','The tongue goes up in the middle.','[ɲ] in “jalapeño”'],['M50 50V0L0 50','Velum','The tongue goes up at the back.','[k] in “cat”']].map(([d,n,t,e,w])=>`<div>${shape(d,w)}<h3>${n}</h3><p class="eg">${e}</p><p>${t}</p></div>`).join('');
-$('manners').innerHTML=[['t','Cross','The air is stopped.'],['n','Curl','The air goes through the nose.'],['s','Short line','The air squeezes through and hisses.'],['ɹ','Gap','The tongue comes close but doesn’t touch.'],['ɾ','Short second line','The tongue taps once.'],['r','Doubled','The tongue trills.']].map(([c,n,t])=>`<div>${sign(c,'dim')}<h3>${n} [${c}]</h3><p>${t}</p></div>`).join('');
+$('manners').innerHTML=[['t','Cross','The air is stopped.','[t] in “tea”'],['n','Curl','The air goes through the nose.','[n] in “no”'],['s','Short line','The air squeezes through and hisses.','[s] in “see”'],['ɹ','Gap','The tongue comes close but doesn’t touch.','[ɹ] in “red”'],['ɾ','Short double','The tongue taps once (in American English).','[ɾ] in “water”'],['r','Doubled','The tongue trills (in Spanish).','[r] in “perro”']].map(([c,n,t,e])=>`<div>${sign(c,'dim')}<h3>${n}</h3><p class="eg">${e}</p><p>${t}</p></div>`).join('');
+$('duo').innerHTML=[['s','sip','z','zip'],['f','fan','v','van'],['p','pat','b','bat'],['t','ten','d','den'],['k','cap','ɡ','gap']].map(a=>`<div>${[0,2].map(i=>`<div>${sign(a[i])}[${a[i]}]<span>“${a[i+1]}”</span></div>`).join('')}</div>`).join('');
 let b={p:3,m:2,v:1};
 const btn=(k,i,t,on,off)=>`<button data-k="${k}" data-i="${i}" aria-pressed="${on}"${off?' disabled':''}>${t}</button>`;
 const has=(m,p)=>TAB[m][p]&&TAB[m][p]!='-';
+// The consonant that a choice gives. If this place doesn't have that kind of sound, the first kind that it does have.
+const pick=({p,m,v})=>{if(!has(m,p))m=[2,0,1,3,4,5,6].find(x=>has(x,p));const c=TAB[m][p],both=c.length>1&&c[0]!='_';return {m,both,s:both?c[v]:c.find(x=>x!='_')}};
 const build=focus=>{
-  if(!has(b.m,b.p))b.m=[2,0,1,3,4,5,6].find(m=>has(m,b.p));
-  const c=TAB[b.m][b.p], both=c.length>1&&c[0]!='_', s=both?c[b.v]:c.find(x=>x!='_');
+  const {m,both,s}=pick(b);b.m=m;
+  // Every button shows the sign you'd get by pressing it.
+  const opt=(k,i,t,off)=>btn(k,i,(off?'<span class="none">–</span>':sign(pick({...b,[k]:i}).s))+t,i==b[k],off);
   $('show').innerHTML=sign(s)+`<strong>[${s}]</strong><p>${EX[s]}</p><p>${SAY[s]}.</p>`;
-  $('pick').innerHTML=`<fieldset><legend>Where</legend><div class="opts">${PLACE.map((t,i)=>btn('p',i,t,i==b.p)).join('')}</div></fieldset><fieldset><legend>How</legend><div class="opts">${HOW.map((t,i)=>btn('m',i,`${t[0]}: ${t[1]}`,i==b.m,!has(i,b.p))).join('')}</div></fieldset><fieldset><legend>Voice</legend><div class="opts">${both?btn('v',0,'Off',!b.v)+btn('v',1,'On: dot',!!b.v):`<p>${s=='ʔ'?'The throat is shut, so there’s no voice to turn on.':'Normally voiced, so it doesn’t need a dot.'}</p>`}</div></fieldset>`;
+  $('pick').innerHTML=`<fieldset><legend>Where</legend><div class="opts">${PLACE.map((t,i)=>opt('p',i,t)).join('')}</div></fieldset><fieldset><legend>How</legend><div class="opts">${HOW.map((t,i)=>opt('m',i,t[0],!has(i,b.p))).join('')}</div></fieldset><fieldset><legend>Voice</legend><div class="opts">${both?opt('v',0,'Off')+opt('v',1,'On'):`<p>${s=='ʔ'?'The throat is shut, so there’s no voice to turn on.':'Normally voiced, so it doesn’t need a dot.'}</p>`}</div></fieldset>`;
   if(focus)$('pick').querySelector(focus)?.focus({preventScroll:true})};
 $('pick').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;b[t.dataset.k]=+t.dataset.i;build(`[data-k="${t.dataset.k}"][data-i="${t.dataset.i}"]`)});build();
 

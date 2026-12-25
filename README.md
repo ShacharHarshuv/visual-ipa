@@ -27,7 +27,7 @@ Latin IPA gives a sound a letter. Visual IPA shows you how to make it: where you
 | Fricative, like [s] | a short line |
 | Approximant, like [ɹ] | a gap |
 | Lateral, like [l] | nothing |
-| Tap, like [ɾ] | a short second line |
+| Tap, like [ɾ] | a short double |
 | Trill, like [r] | the shape is doubled |
 
 A dot means that the voice is on: it turns [t] into [d].
