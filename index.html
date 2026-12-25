@@ -137,7 +137,7 @@ const fit=()=>{const em=parseFloat(getComputedStyle($('tags')).fontSize),max=$('
 addEventListener('resize',fit);document.fonts.ready.then(fit);fit();show()}
 
 /* ---- first screen ---- */
-{const W=[['mouth','English','maʊ̯θ'],['hello','English','həˈloʊ̯'],['cheese','English','t͡ʃiːz'],['vision','English','ˈvɪʒən'],['yes','English','jɛs'],['nicht','German','nɪçt'],['bon','French','bɔ̃'],['figlio','Italian','ˈfiʎːo']];
+{const W=[['mouth','English','maʊ̯θ'],['hello','American','həˈloʊ̯'],['cheese','English','t͡ʃiːz'],['vision','English','ˈvɪʒən'],['yes','English','jɛs'],['nicht','German','nɪçt'],['bon','French','bɔ̃'],['figlio','Italian','ˈfiʎːo']];
 const C=$('car'),B=$('chips');let k=0,auto=true,over=false;
 // Joined signs are separate buttons, and so is the arc over them (the font's tie, drawn as a picture so that it can be pointed at).
 const ARC='<svg viewBox="-29 -26 58 21" aria-hidden="true"><path d="M-23 -8Q0 -21 23 -8"/></svg>';
@@ -168,23 +168,23 @@ $('ex-latin').innerHTML=fig('<span class="lat">k</span>','Latin IPA')+'<i>→</i
 
 /* ---- consonant lessons ---- */
 const shape=(d,w=50)=>`<svg class="s" viewBox="-3 -3 ${w+6} 56" aria-hidden="true"><path d="${d}"/></svg>`;
-$('places').innerHTML=[['M25 0A25 25 0 0 0 25 50','Lips','Soft and round.','[p] in “pen”',25],['M34 0L0 34M9 25A25 25 0 0 0 34 50','Lip + teeth','The upper teeth reach over the lower lip.','[f] in “fan”',34],['M25 0L0 25L25 50','Teeth','Hard and sharp. The tongue touches them.','[θ] in “thin”',25],['M0 50V0L50 50','Ridge','The tongue goes up at the front, just behind the teeth.','[t] in “tea”'],['M0 50L25 0L50 50','Palate','The tongue goes up in the middle.','[ɲ] in “jalapeño”'],['M50 50V0L0 50','Velum','The tongue goes up at the back.','[k] in “cat”']].map(([d,n,t,e,w])=>`<div>${shape(d,w)}<h3>${n}</h3><p class="eg">${e}</p><p>${t}</p></div>`).join('');
-$('manners').innerHTML=[['t','Cross','The air is stopped.','[t] in “tea”'],['n','Curl','The air goes through the nose.','[n] in “no”'],['s','Short line','The air squeezes through and hisses.','[s] in “see”'],['ɹ','Gap','The tongue comes close but doesn’t touch.','[ɹ] in “red”'],['ɾ','Short double','The tongue taps once (in American English).','[ɾ] in “water”'],['r','Doubled','The tongue trills (in Spanish).','[r] in “perro”']].map(([c,n,t,e])=>`<div>${sign(c,'dim')}<h3>${n}</h3><p class="eg">${e}</p><p>${t}</p></div>`).join('');
-const step=([c,n,t,e])=>`<div>${sign(c)}<h3>${n}</h3><p class="eg">${e}</p><p>${t}</p></div>`;
+$('places').innerHTML=[['M25 0A25 25 0 0 0 25 50','Lips','Soft and round.','[p] in “*p*en”',25],['M34 0L0 34M9 25A25 25 0 0 0 34 50','Lip + teeth','The upper teeth reach over the lower lip.','[f] in “*f*an”',34],['M25 0L0 25L25 50','Teeth','Hard and sharp. The tongue touches them.','[θ] in “*th*in”',25],['M0 50V0L50 50','Ridge','The tongue goes up at the front, just behind the teeth.','[t] in “*t*ea”'],['M0 50L25 0L50 50','Palate','The tongue goes up in the middle.','[ɲ] in Spanish “jalape*ñ*o”'],['M50 50V0L0 50','Velum','The tongue goes up at the back.','[k] in “*c*at”']].map(([d,n,t,e,w])=>`<div>${shape(d,w)}<h3>${n}</h3><p class="eg">${bold(e)}</p><p>${t}</p></div>`).join('');
+$('manners').innerHTML=[['t','Cross','The air is stopped.','[t] in “*t*ea”'],['n','Curl','The air goes through the nose.','[n] in “*n*o”'],['s','Short line','The air squeezes through and hisses.','[s] in “*s*ee”'],['ɹ','Gap','The tongue comes close but doesn’t touch.','[ɹ] in “*r*ed”'],['ɾ','Short double','The tongue taps once.','[ɾ] in American “wa*t*er”'],['r','Doubled','The tongue trills.','[r] in Spanish “pe*rr*o”']].map(([c,n,t,e])=>`<div>${sign(c,'dim')}<h3>${n}</h3><p class="eg">${bold(e)}</p><p>${t}</p></div>`).join('');
+const step=([c,n,t,e])=>`<div>${sign(c)}<h3>${n}</h3><p class="eg">${bold(e)}</p><p>${t}</p></div>`;
 // A vowel drawn from its curve: which way it bends, where it sits and where the line is.
 const curve=(bend,y,x)=>`<svg class="s" viewBox="-3 -3 42 56" aria-hidden="true"><path d="M0 ${y}${bend?`A19.5 19.5 0 0 ${bend>0?1:0} 36 ${y}`:'H36'}"/><path class="line" d="M${x} 0V50"/></svg>`;
-$('sectors').innerHTML=[[1,31,'High','The curve arches up.','“see”, “sit”, “they”'],[0,25,'Middle','The curve is flat.','the a in “about”'],[-1,19,'Low','The curve dips down.','“bed”, “cat”, “my”']].map(([b,y,n,t,e])=>`<div>${curve(b,y,18)}<h3>${n}</h3><p class="eg">${e}</p><p>${t}</p></div>`).join('');
-$('heights').innerHTML=[['High',[sign('i'),'[i]','“see”'],[sign('ɪ'),'[ɪ]','“sit”'],[sign('e'),'[e]','“they”']],['Middle',[curve(0,0,36),'–','no IPA letter'],[curve(0,25,36),'[e̞]','Spanish “bebé”'],[curve(0,50,36),'–','no IPA letter']],['Low',[sign('ɛ'),'[ɛ]','“bed”'],[sign('æ'),'[æ]','“cat”'],[sign('a'),'[a]','“my”']]].map(([n,...v])=>`<div><h4>${n}</h4>${v.map(([g,i,w])=>`<div>${g}${i}<span>${w}</span></div>`).join('')}</div>`).join('');
-$('backs').innerHTML=[['ɛ','Front','Left of the line.','[ɛ] in “bed”'],['ɜ','Central','Across the line.','[ɜ] in British “bird”'],['ʌ','Back','Right of the line.','[ʌ] in “cup”']].map(step).join('');
-const pair=a=>`<div>${a.map(([c,w,l])=>`<div>${sign(c)}[${c}]<span>“${w}”${l?`<br>${l}`:''}</span></div>`).join('')}</div>`;
-$('duo').innerHTML=[[['s','sip'],['z','zip']],[['f','fan'],['v','van']],[['p','pat'],['b','bat']],[['t','ten'],['d','den']],[['k','cap'],['ɡ','gap']]].map(pair).join('');
-$('lips').innerHTML=[[['i','see'],['y','tu','French']],[['e','they'],['ø','deux','French']],[['ɛ','bed'],['œ','neuf','French']],[['ʌ','cup'],['ɔ','law']],[['ɑ','father'],['ɒ','lot','British']]].map(pair).join('');
+$('sectors').innerHTML=[[1,31,'High','The curve arches up.','[i] “s*ee*”<br>[ɪ] “s*i*t”<br>[e] “th*ey*”'],[0,25,'Middle','The curve is flat.','[ə] “*a*bout”'],[-1,19,'Low','The curve dips down.','[ɛ] “b*e*d”<br>[æ] “c*a*t”<br>[a] “m*y*”']].map(([b,y,n,t,e])=>`<div>${curve(b,y,18)}<h3>${n}</h3><p class="eg">${bold(e)}</p><p>${t}</p></div>`).join('');
+$('heights').innerHTML=[['High',[sign('i'),'[i]','“s*ee*”'],[sign('ɪ'),'[ɪ]','“s*i*t”'],[sign('e'),'[e]','“th*ey*”']],['Middle',[curve(0,0,36),'–','no IPA letter'],[curve(0,25,36),'[e̞]','Spanish “b*e*b*é*”'],[curve(0,50,36),'–','no IPA letter']],['Low',[sign('ɛ'),'[ɛ]','“b*e*d”'],[sign('æ'),'[æ]','“c*a*t”'],[sign('a'),'[a]','“m*y*”']]].map(([n,...v])=>`<div><h4>${n}</h4>${v.map(([g,i,w])=>`<div>${g}${i}<span>${bold(w)}</span></div>`).join('')}</div>`).join('');
+$('backs').innerHTML=[['ɛ','Front','Left of the line.','[ɛ] in “b*e*d”'],['ɜ','Central','Across the line.','[ɜ] in British “b*ir*d”'],['ʌ','Back','Right of the line.','[ʌ] in “c*u*p”']].map(step).join('');
+const pair=a=>`<div>${a.map(([c,w,l])=>`<div>${sign(c)}[${c}]<span>“${bold(w)}”${l?`<br>${l}`:''}</span></div>`).join('')}</div>`;
+$('duo').innerHTML=[[['s','*s*ip'],['z','*z*ip']],[['f','*f*an'],['v','*v*an']],[['p','*p*at'],['b','*b*at']],[['t','*t*en'],['d','*d*en']],[['k','*c*ap'],['ɡ','*g*ap']]].map(pair).join('');
+$('lips').innerHTML=[[['i','s*ee*'],['y','t*u*','French']],[['e','th*ey*'],['ø','d*eu*x','French']],[['ɛ','b*e*d'],['œ','n*eu*f','French']],[['ʌ','c*u*p'],['ɔ','l*aw*']],[['ɑ','f*a*ther'],['ɒ','l*o*t','British']]].map(pair).join('');
 let b={p:3,m:2,v:1};
 const btn=(k,i,t,on,off)=>`<button data-k="${k}" data-i="${i}" aria-pressed="${on}"${off?' disabled':''}>${t}</button>`;
 const has=(m,p)=>TAB[m][p]&&TAB[m][p]!='-';
 // The consonant that a choice gives. If this place doesn't have that kind of sound, the first kind that it does have.
 const pick=({p,m,v})=>{if(!has(m,p))m=[2,0,1,3,4,5,6].find(x=>has(x,p));const c=TAB[m][p],both=c.length>1&&c[0]!='_';return {m,both,s:both?c[v]:c.find(x=>x!='_')}};
-const words=s=>{const f=FROM[s];return `<strong>[${s}]</strong><p>${EX[s]}</p>`+(f?`<p class="from">Start with <span>${sign(f[0])}[${f[0]}]</span>, but ${f[1]}. ${f[2]}.</p>`:`<p>${SAY[s]}.</p>`)};
+const words=s=>{const f=FROM[s];return `<strong>[${s}]</strong><p class="eg">${bold(EX[s])}</p>`+(f?`<p class="from">Start with <span>${sign(f[0])}[${f[0]}]</span>, but ${f[1]}. ${f[2]}.</p>`:`<p>${SAY[s]}.</p>`)};
 const build=focus=>{
   const {m,both,s}=pick(b);b.m=m;
   // Every button shows the sign you'd get by pressing it.
@@ -202,7 +202,7 @@ room();document.fonts.ready.then(room);addEventListener('resize',room);
 /* ---- words ---- */
 const word=([i,w,t])=>`<div>${M(i)}<h3>${w} [${i}]</h3><p>${t}</p></div>`;
 $('wl').innerHTML=[['maɪ̯','my','[a] slides up to a weak [ɪ].'],['naʊ̯','now','[a] slides to a weak [ʊ], and the lips round.'],['jɛs','yes','y is only a weak [i], so it’s drawn as one.'],['wi','we','And w is a weak [u].'],['t͡ʃɪn','chin','An arc on top joins two signs into one sound.'],['ˈhæpi','happy','A dot over a vowel marks the stress.'],['naˈif','naïf (French)','No foot on either vowel, so it’s two syllables.'],['kæt','cat','And sometimes it’s just three signs in a row.']].map(word).join('');
-$('stress').innerHTML=[['ˈɪnsaɪ̯t','insight','Stress on the first vowel.'],['ɪnˈsaɪ̯t','incite','The same sounds, stress on the second.'],['ˈbɪloʊ̯','billow','First vowel again.'],['bɪˈloʊ̯','below','And the second.']].map(word).join('');
+$('stress').innerHTML=[['ˈɪnsaɪ̯t','insight','Stress on the first vowel.'],['ɪnˈsaɪ̯t','incite','The same sounds, stress on the second.'],['ˈbɪloʊ̯','billow (American)','First vowel again.'],['bɪˈloʊ̯','below (American)','And the second.']].map(word).join('');
 
 /* ---- try the font ---- */
 const typed=()=>{const t=$('try');$('try-l').textContent=t.value.trim()||'empty';t.style.height='auto';t.style.height=t.scrollHeight+4+'px'};
