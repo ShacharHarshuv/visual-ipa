@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
-<title>Mouthmap</title>
-<meta name="description" content="Mouthmap is a phonetic script whose signs draw what your mouth does. Learn it, try it, and get the free font that turns IPA into Mouthmap.">
+<title>Visual IPA: phonetic signs that draw your mouth</title>
+<meta name="description" content="Visual IPA is a new way to write the International Phonetic Alphabet. Its signs draw what your mouth does. Learn it, try it, and get the font.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Crect x='-20' y='-20' width='40' height='40' rx='8' fill='%230b5563'/%3E%3Cpath d='M-11 4A11 11 0 0 1 11 4M0-7V13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/Mouthmap.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/VisualIPA.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:Mouthmap;src:url(fonts/Mouthmap.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Visual IPA";src:url(fonts/VisualIPA.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Andika;src:url(fonts/Andika-Regular.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Andika;font-weight:700;src:url(fonts/Andika-Bold.woff2) format("woff2");font-display:swap}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a1e);--ink:light-dark(#10272d,#e8f3f4);--soft:light-dark(#4b6167,#9db4b9);--line:light-dark(#8fa5aa,#55707a);--band:light-dark(#e3f3f5,#15303a);--mid:light-dark(#f3fafb,#10242b);--field:#0b5563;--deep:#083f4a;--pale:#c4e3e8;--pop:#ff6a3d;
@@ -17,7 +17,7 @@
 html{scroll-padding-top:64px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Andika,"Noto Sans","Segoe UI",sans-serif;font-feature-settings:"ss13";overflow-x:clip}
-.m{font-family:Mouthmap,Andika,"Noto Sans",sans-serif;font-weight:400;font-synthesis:none}
+.m{font-family:"Visual IPA",Andika,"Noto Sans",sans-serif;font-weight:400;font-synthesis:none}
 section,footer{padding:clamp(44px,6vw,88px) max(5vw,16px,calc(50vw - 620px))}
 h1{font-size:clamp(34px,5vw,60px);line-height:1.05;margin:0;text-wrap:balance}
 h2{font-size:clamp(27px,3.4vw,40px);line-height:1.12;margin:0 0 12px;text-wrap:balance;max-width:24ch}
@@ -112,6 +112,7 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 18px}dt{color:#b
 /* font */
 .two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px clamp(28px,6vw,88px)}
 pre{overflow-x:auto;background:var(--band);padding:16px 18px;border-radius:12px;font-size:15px;line-height:1.5;margin:12px 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-content:start}.pair .lat,.pair .s{display:block;height:130px;width:auto;margin-bottom:16px}.pair .lat{font-size:130px;line-height:.92}
 .two-col p+p,.two-col p+h3{margin-top:14px}.two-col h3:not(:first-child){margin-top:30px}
 #marks{width:100%;border-collapse:collapse}#marks td{padding:8px 12px 8px 0;border-bottom:1px solid var(--line)}#marks .m{font-size:36px;line-height:1.7}
 footer{background:var(--deep);color:var(--pale);padding-block:32px}
@@ -122,23 +123,35 @@ footer{background:var(--deep);color:var(--pale);padding-block:32px}
 </style>
 </head>
 <body>
-<nav aria-label="Sections"><a href="#top">Mouthmap</a><a href="#consonants">Consonants</a><a href="#vowels">Vowels</a><a href="#tables">Tables</a><a href="#practice">Practice</a><a href="#font">Font</a></nav>
+<nav aria-label="Sections"><a href="#top">Visual IPA</a><a href="#consonants">Consonants</a><a href="#vowels">Vowels</a><a href="#tables">Tables</a><a href="#practice">Practice</a><a href="#font">Font</a></nav>
 
 <section id="top">
   <div class="in">
     <h1>An alphabet that draws your mouth</h1>
-    <div><p>In Mouthmap, a sign isn’t a code for a sound. It shows how to make it: where your tongue is, what your lips do and how the air gets out.</p>
+    <div><p>In Visual IPA, a sign isn’t a code for a sound. It shows how to make it: where your tongue is, what your lips do and how the air gets out.</p>
     <div class="go"><a class="btn" href="#consonants">Learn to read it</a><a class="btn alt" href="#font">Get the font</a></div></div>
   </div>
   <div class="cells" id="cells" aria-live="polite"></div>
   <div class="type"><label for="ipa">Type a word in IPA</label><input id="ipa" value="maʊ̯θ" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="chips" id="chips"></div></div>
 </section>
 
+<section id="history" class="band">
+  <h2>Latin letters were a compromise with the printing press</h2>
+  <div class="two-col"><div>
+    <p>In 1867, Alexander Melville Bell published <a href="https://en.wikipedia.org/wiki/Visible_Speech">an alphabet that drew the mouth</a>. It never became the standard. It was complex, and printing it meant paying for new metal type, while every print shop already had Latin letters.</p>
+    <p>So when the International Phonetic Alphabet came along about 20 years later, it was built on Latin letters, and <a href="https://www.isca-archive.org/hscr_2025/hong25_hscr.pdf">printing is a big reason they stayed</a>.</p>
+    <p>Today, all a new sign needs is a font. So we can go back to drawing the sound, with simpler shapes. It’s still IPA, with the same sounds. Only the signs are new.</p>
+  </div><div class="pair">
+    <div><span class="lat">f</span><p><b>Latin IPA</b> gives a sound a letter.</p></div>
+    <div><span id="hist-f"></span><p><b>Visual IPA</b> shows you how to make it: teeth over the lower lip, air squeezed through.</p></div>
+  </div></div>
+</section>
+
 <section id="idea">
   <h2>Sounds that are alike look alike</h2>
-  <p class="lead">[p], [b] and [m] are all made with the lips. The usual letters don’t show that. In Mouthmap they share a shape, and the same small changes work everywhere.</p>
+  <p class="lead">[p], [b] and [m] are all made with the lips. Latin letters don’t show that. In Visual IPA they share a shape, and the same small changes work everywhere.</p>
   <div class="vs" id="vs"></div>
-  <div class="sum"><p><b>12</b>parts make all 39 consonants: five shapes, six changes and one dot.</p><p><b>1</b>rule for vowels: the arc is your tongue. Move it, and you get a new vowel.</p><p><b>0</b>new typing systems. If you can type IPA, you can already write Mouthmap.</p></div>
+  <div class="sum"><p><b>12</b>parts make all 39 consonants: five shapes, six changes and one dot.</p><p><b>1</b>rule for vowels: the arc is your tongue. Move it, and you get a new vowel.</p><p><b>0</b>new typing systems. If you can type IPA, you can already write Visual IPA.</p></div>
 </section>
 
 <section id="consonants" class="band">
@@ -158,7 +171,7 @@ footer{background:var(--deep);color:var(--pale);padding-block:32px}
   <p class="lead">Vowels aren’t separate steps. Your tongue can stop anywhere, but IPA only has letters for some of those spots. Drag the marker and watch the sign follow your tongue.</p></div>
   <div class="vc">
   <div class="chart">
-    <div class="top"><h3>Vowel chart</h3><div class="seg" role="group" aria-label="Chart labels"><button id="lab-new" aria-pressed="true">Mouthmap</button><button id="lab-ipa" aria-pressed="false">IPA</button></div></div>
+    <div class="top"><h3>Vowel chart</h3><div class="seg" role="group" aria-label="Chart labels"><button id="lab-new" aria-pressed="true">Visual IPA</button><button id="lab-ipa" aria-pressed="false">Latin IPA</button></div></div>
     <svg id="map" aria-label="Vowel chart, front on the left, close at the top"></svg>
   </div>
   <div class="glyph" role="group" aria-label="Current vowel">
@@ -179,7 +192,7 @@ footer{background:var(--deep);color:var(--pale);padding-block:32px}
 
 <section id="tables" class="band">
   <h2>All the signs</h2>
-  <p class="lead">Each cell shows the Mouthmap sign with its IPA letter below. Shaded cells are sounds IPA considers impossible to make. More sounds, such as [ʈ], [q], [ħ] and [ǃ], are <a href="#next">coming next</a>.</p>
+  <p class="lead">Each cell shows the Visual IPA sign with its Latin IPA letter below. Shaded cells are sounds IPA considers impossible to make. More sounds, such as [ʈ], [q], [ħ] and [ǃ], are <a href="#planned">coming next</a>.</p>
   <h3>Consonants</h3><p class="lead" style="margin-bottom:12px">Looking for [j], [w], [ɥ] or [ɰ]? They’re the weak vowels [i̯], [u̯], [y̯] and [ɯ̯], so they’re drawn as vowels on a foot.</p><div class="scroll" tabindex="0" role="region" aria-label="Consonant table"><table class="ref-t" id="ct"></table></div>
   <h3>Vowels</h3><p class="lead">In each pair, the second sign has rounded lips: the small circle on the left.</p>
   <div class="scroll" tabindex="0" role="region" aria-label="Vowel table" style="margin:0"><table class="ref-t" id="vt"></table></div>
@@ -194,24 +207,24 @@ footer{background:var(--deep);color:var(--pale);padding-block:32px}
 </section>
 
 <section id="font">
-  <h2>Type IPA, see Mouthmap</h2>
-  <p class="lead">Mouthmap is an ordinary font. The text underneath stays standard IPA, so you can search it, copy it and switch back at any time.</p>
+  <h2>Type Latin IPA, see Visual IPA</h2>
+  <p class="lead">Visual IPA is an ordinary font. The text underneath stays standard IPA, so you can search it, copy it and switch back at any time.</p>
   <div class="two-col"><div>
-    <div class="go" style="margin:0 0 28px"><a class="btn" href="fonts/Mouthmap.ttf" download>Download for your computer (TTF)</a><a class="btn alt" href="fonts/Mouthmap.woff2" download>For websites (WOFF2)</a></div>
-    <h3>On your computer</h3><p>Open the TTF file and install it. Then pick Mouthmap in your font menu and type or paste IPA. If you don’t have an IPA keyboard, <a href="https://ipa.typeit.org/">TypeIt</a> is a free one that runs in the browser.</p>
+    <div class="go" style="margin:0 0 28px"><a class="btn" href="fonts/VisualIPA.ttf" download>Download for your computer (TTF)</a><a class="btn alt" href="fonts/VisualIPA.woff2" download>For websites (WOFF2)</a></div>
+    <h3>On your computer</h3><p>Open the TTF file and install it. Then pick Visual IPA in your font menu and type or paste IPA. If you don’t have an IPA keyboard, <a href="https://ipa.typeit.org/">TypeIt</a> is a free one that runs in the browser.</p>
     <h3>On a website</h3><pre><code>@font-face {
-  font-family: Mouthmap;
-  src: url(Mouthmap.woff2) format("woff2");
+  font-family: "Visual IPA";
+  src: url(VisualIPA.woff2) format("woff2");
 }
-.phonetic { font-family: Mouthmap, sans-serif; }</code></pre>
-    <h3 id="next">Work in progress: what’s coming next</h3><p>Version 1.2 has 39 consonants, 28 vowels and 4 glides. The goal is to cover every sound in IPA. These are planned, but not drawn yet:</p><ul><li>Retroflex sounds, such as [ʈ] in Hindi</li><li>Uvular and pharyngeal sounds, such as [q] and [ħ] in Arabic</li><li>Clicks, such as [ǃ] in Zulu</li></ul><p>Until then, they show up as normal IPA letters, so nothing goes missing.</p>
+.phonetic { font-family: "Visual IPA", sans-serif; }</code></pre>
+    <h3 id="planned">Work in progress: what’s coming next</h3><p>Version 1.3 has 39 consonants, 28 vowels and 4 glides. The goal is to cover every sound in IPA. These are planned, but not drawn yet:</p><ul><li>Retroflex sounds, such as [ʈ] in Hindi</li><li>Uvular and pharyngeal sounds, such as [q] and [ħ] in Arabic</li><li>Clicks, such as [ǃ] in Zulu</li></ul><p>Until then, they show up as normal IPA letters, so nothing goes missing.</p>
     <p>It’s easiest to read at 20 pixels or larger.</p>
   </div><div>
-    <h3>IPA’s own marks still work</h3><p>Mouthmap’s shapes stay clear of the marks IPA adds to letters, so you can keep using them. Stress is the exception: you type IPA’s [ˈ] before the syllable, and the font shows it as a dot over the vowel.</p>
+    <h3>IPA’s own marks still work</h3><p>Visual IPA’s shapes stay clear of the marks IPA adds to letters, so you can keep using them. Stress is the exception: you type IPA’s [ˈ] before the syllable, and the font shows it as a dot over the vowel.</p>
     <table id="marks"><tbody></tbody></table>
   </div></div>
 </section>
-<footer><p>Mouthmap 1.2. The drawings, the font and this page are on <a href="https://github.com/ShacharHarshuv/vowel-chart">GitHub</a>.</p></footer>
+<footer><p>Visual IPA 1.3. The drawings, the font and this page are on <a href="https://github.com/ShacharHarshuv/vowel-chart">GitHub</a>.</p><p>Visual IPA is an independent project. It is not affiliated with the International Phonetic Association.</p></footer>
 
 <script src="signs.js"></script>
 <script>
@@ -257,7 +270,8 @@ $('chips').addEventListener('click',e=>{const i=e.target.dataset.i;if(i){$('ipa'
 $('ipa').addEventListener('input',read);read();
 
 /* ---- families ---- */
-$('vs').innerHTML=[['Lips','pbm'],['Tongue on the ridge','tdn'],['Back of the tongue','kɡŋ']].map(([n,s])=>{const r=f=>`<tr>${[...s].map(c=>`<td>${f(c)}</td>`).join('')}</tr>`;return `<div><table class="ipa"><caption>IPA</caption>${r(c=>c)}</table><table><caption>${n}</caption>${r(M)}</table></div>`}).join('');
+$("hist-f").innerHTML=sign('f');
+$('vs').innerHTML=[['Lips','pbm'],['Tongue on the ridge','tdn'],['Back of the tongue','kɡŋ']].map(([n,s])=>{const r=f=>`<tr>${[...s].map(c=>`<td>${f(c)}</td>`).join('')}</tr>`;return `<div><table class="ipa"><caption>Latin IPA</caption>${r(c=>c)}</table><table><caption>${n}</caption>${r(M)}</table></div>`}).join('');
 
 /* ---- consonant lessons ---- */
 const shape=(d,w=50)=>`<svg class="s" viewBox="-3 -3 ${w+6} 56" aria-hidden="true"><path d="${d}"/></svg>`;

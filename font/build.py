@@ -1,4 +1,4 @@
-"""Builds the Mouthmap font and signs.js from one set of drawings.
+"""Builds the Visual IPA font and signs.js from one set of drawings.
 
     pip install fonttools skia-pathops brotli
     python3 font/build.py
@@ -16,7 +16,8 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.svgLib.path import parse_path
 
-NAME, VERSION = 'Mouthmap', '1.201'
+NAME, VERSION = 'Visual IPA', '1.300'
+FILE = NAME.replace(' ', '')
 H, SCALE, STROKE, BEARING = 50, 14, 4.8, 6.5
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 
@@ -295,14 +296,14 @@ fb.setupGlyf(glyphs)
 glyf = fb.font['glyf']
 fb.setupHorizontalMetrics({n: (u(widths[n]), getattr(glyf[n], 'xMin', 0) or 0) for n in order})
 fb.setupHorizontalHeader(ascent=1050, descent=-400)
-fb.setupNameTable(dict(familyName=NAME, styleName='Regular', uniqueFontIdentifier=f'{NAME}-{VERSION}', fullName=NAME,
-                       psName=f'{NAME}-Regular', version=f'Version {VERSION}',
-                       description='A phonetic script that draws the mouth. Type IPA; it is shown as Mouthmap.'))
+fb.setupNameTable(dict(familyName=NAME, styleName='Regular', uniqueFontIdentifier=f'{FILE}-{VERSION}', fullName=NAME,
+                       psName=f'{FILE}-Regular', version=f'Version {VERSION}',
+                       description='A new way to write IPA, with signs that draw the mouth. Type IPA as usual.'))
 fb.setupOS2(sTypoAscender=1050, sTypoDescender=-400, sTypoLineGap=0, usWinAscent=1100, usWinDescent=450,
             sCapHeight=700, sxHeight=700, achVendID='NONE', fsSelection=0x40 | 0x80, version=4)
 fb.setupPost(underlinePosition=-300, underlineThickness=60)
 addOpenTypeFeaturesFromString(fb.font, '\n'.join(fea))
-out = os.path.join(ROOT, 'fonts', NAME)
+out = os.path.join(ROOT, 'fonts', FILE)
 fb.save(out + '.ttf')
 fb.font.flavor = 'woff2'; fb.font.save(out + '.woff2')
 
