@@ -17,12 +17,12 @@
   <div class="in">
     <div><h1 class="sr">Visual IPA: an alphabet that shows you how to make the sound</h1>
     <div class="tags" id="tags" aria-hidden="true"></div></div>
-    <div class="about"><p><b>Visual IPA is an alternative to the International Phonetic Alphabet</b>, the letters that dictionaries and linguists use to write down sounds. In Visual IPA, each sign shows how to make the sound: where your tongue is, what your lips do and how the air gets out – so you only need to learn a few principles and you can understand every sound of every language.</p>
-    <div class="go"><a class="btn" href="#consonants">Learn Visual IPA</a><a class="btn alt" href="#font">Get the font</a></div></div>
+    <p class="about"><b>Visual IPA is an alternative to the International Phonetic Alphabet.</b> Each sign shows you how to make the sound.</p>
+    <div class="go"><a class="btn" href="#consonants">Learn Visual IPA</a><a class="btn alt" href="#font">Get the font</a></div>
   </div>
   <div class="show-w" id="car" role="group" aria-roledescription="carousel" aria-label="Example words"></div>
   <div class="cap" id="cap" aria-hidden="true"></div>
-  <div class="chips"><div id="chips"></div><button id="play"></button></div>
+  <div class="chips" id="chips"></div>
 </section>
 
 <section id="benefits">
@@ -114,17 +114,14 @@
 // One cell per sound. IPA has the stress mark before the syllable; Visual IPA has it on the vowel.
 const cells=(w,n)=>{const v=parts(w);let hit='';let i=0;return split(w).map(c=>{if(c=='ˈ'){hit=c;return ''}const h=`<span class="c" style="--i:${n.i++}"><span class="l">${hit}${c}</span>${M(v[i++])}</span>`;hit='';return h}).join('')};
 $('tags').innerHTML=TAGS.map(([e,p])=>{const n={i:0};return `<div class="en">${e.split(' ').map((w,i)=>`<span style="--i:${i}">${w}</span>`).join('')}</div><div class="ph">${p.split(' ').map(w=>`<span class="w">${cells(w,n)}</span>`).join('')}</div>`}).join('');
-const L=[...$('tags').children],N=TAGS.map((_,k)=>L[2*k+1].querySelectorAll('.c').length),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let k=0,p=0,on=!still,T;
+const L=[...$('tags').children],N=TAGS.map((_,k)=>L[2*k+1].querySelectorAll('.c').length),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let k=0,p=0,T;
 const show=()=>{clearTimeout(T);L.forEach((d,j)=>{const me=j>>1==k;d.className=j%2?'ph'+(me&&p?' p'+p:''):'en'+(me&&!p?' on':'')});
-  if(on)T=setTimeout(()=>{if(p==2)k=(k+1)%TAGS.length;p=(p+1)%3;show()},[1600+TAGS[k][0].length*45,1500+N[k]*20,N[k]*55+3200][p])};
+  if(!still)T=setTimeout(()=>{if(p==2)k=(k+1)%TAGS.length;p=(p+1)%3;show()},[1600+TAGS[k][0].length*45,1500+N[k]*20,N[k]*55+3200][p])};
 // Every letter keeps its natural width. Lines are broken where Visual IPA, the wider one, needs it, so no word changes line halfway.
 const fit=()=>{const em=parseFloat(getComputedStyle($('tags')).fontSize),max=$('tags').clientWidth/em;
   $('tags').querySelectorAll('.c').forEach(c=>{const [l,v]=[...c.children].map(x=>x.offsetWidth/em);c.style.setProperty('--l',l);c.style.setProperty('--v',v);c.v=v;c.l=l});
   L.forEach((d,j)=>{if(j%2==0)return;let x=0,ln;const ws=[...d.querySelectorAll('.w')];d.textContent='';for(const w of ws){const n=[...w.children].reduce((a,c)=>a+Math.max(c.v,c.l),0);if(!ln||x+n>max){ln=document.createElement('div');ln.className='ln';d.append(ln);x=0}ln.append(w);x+=n+.3}})};
-const label=()=>{$('play').innerHTML=`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${on?'M2 1h4v14H2zM10 1h4v14h-4z':'M3 1l12 7-12 7z'}"/></svg>`;$('play').setAttribute('aria-label',on?'Pause':'Play');$('play').title=on?'Pause the animations':'Play the animations'};
-$('play').addEventListener('click',()=>{on=!on;label();show()});
-addEventListener('resize',fit);document.fonts.ready.then(fit);fit();label();
-show()}
+addEventListener('resize',fit);document.fonts.ready.then(fit);fit();show()}
 
 /* ---- first screen ---- */
 {const W=[['mouth','English','maʊ̯θ'],['hello','English','həˈloʊ̯'],['cheese','English','t͡ʃiːz'],['vision','English','ˈvɪʒən'],['yes','English','jɛs'],['nicht','German','nɪçt'],['bon','French','bɔ̃'],['figlio','Italian','ˈfiʎːo']];
@@ -146,8 +143,8 @@ const at=e=>{const b=e.target.closest('button');if(b)say(b)};
 C.addEventListener('pointerover',at);C.addEventListener('focusin',e=>{over=true;at(e)});C.addEventListener('focusout',()=>{over=false;say()});C.addEventListener('click',e=>{auto=false;at(e)});
 C.addEventListener('pointerenter',()=>over=true);C.addEventListener('pointerleave',e=>{over=false;if(e.pointerType=='mouse')say()});
 addEventListener('resize',()=>C.scrollTo({left:k*C.clientWidth,behavior:'instant'}));
-// The headline's pause button stops the words too.
-setInterval(()=>{if(auto&&!over&&!document.hidden&&$('play').getAttribute('aria-label')=='Pause')go((k+1)%W.length)},4500);
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+setInterval(()=>{if(auto&&!over&&!still&&!document.hidden)go((k+1)%W.length)},4500);
 mark()}
 
 /* ---- benefits ---- */
