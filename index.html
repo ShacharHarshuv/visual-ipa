@@ -68,9 +68,8 @@ svg.s{overflow:visible;fill:none;stroke:currentColor;stroke-width:4.8;stroke-lin
 .ex{display:flex;align-items:flex-end;gap:14px;height:100px;margin-bottom:16px;color:var(--ink)}.ex .s{height:62px;width:auto;display:block}.ex figure{margin:0;display:grid;justify-items:center;gap:12px}.ex .lat{font-size:60px;line-height:50px;height:62px}.ex figcaption,.ex i{font-style:normal;color:var(--soft);line-height:1.3}.ex i{font-size:26px;align-self:center}
 /* consonant lessons */
 .band{background:var(--band)}
-.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px;margin-bottom:52px}
-.steps.six{grid-template-columns:repeat(6,minmax(0,1fr))}
-.steps .s{height:84px;max-width:100%;display:block;margin-bottom:14px}.steps p{color:var(--soft);font-size:16px}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:28px;margin-bottom:52px}
+.steps{text-align:center}.steps .s{height:84px;max-width:100%;display:block;margin:0 auto 14px}.steps .eg{color:var(--ink);margin-bottom:6px}.steps p{color:var(--soft);font-size:16px}
 .dim .place{opacity:.3}
 .build{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);background:var(--bg);border-radius:18px;overflow:hidden}
 .show{background:var(--field);color:#fff;padding:32px;display:flex;flex-direction:column;justify-content:center;--manner:#ff9068;--voice:#74d3ff}
@@ -128,10 +127,10 @@ pre{overflow-x:auto;background:var(--band);padding:16px 18px;border-radius:12px;
 .two-col p+p,.two-col p+h3{margin-top:14px}.two-col h3:not(:first-child){margin-top:30px}
 #marks{width:100%;border-collapse:collapse}#marks td{padding:8px 12px 8px 0;border-bottom:1px solid var(--line)}#marks .m{font-size:36px;line-height:1.7}
 footer{background:var(--deep);color:var(--pale);padding-block:32px}
-@media(max-width:1000px){.steps,.steps.six{grid-template-columns:repeat(3,minmax(0,1fr))}#parts,.words{grid-template-columns:1fr 1fr}}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}#parts,.words{grid-template-columns:1fr 1fr}}
 @media(max-width:360px){.cap{min-height:6.4em!important}}
 @media(max-width:760px){.ben{grid-template-columns:minmax(0,1fr)}.ex{margin-bottom:12px}.cap{min-height:4.8em;font-size:17px;margin-bottom:6px}.about,.two-col,.build{grid-template-columns:minmax(0,1fr)}
-.steps,.steps.six{grid-template-columns:1fr 1fr}.ans{grid-template-columns:1fr 1fr}nav{gap:18px}.words .m{font-size:42px}
+.steps{grid-template-columns:1fr 1fr}.ans{grid-template-columns:1fr 1fr}nav{gap:18px}.words .m{font-size:42px}
 .vc{display:flex;flex-direction:column}.glyph{order:-1;padding-block:14px;gap:12px}#big{height:170px}dl{font-size:15px}.cells{min-height:0}.cells .m{font-size:78px}.cells div{flex-basis:100px}}
 @media(min-width:761px){#vowels{padding-bottom:clamp(44px,6vw,88px)}.vc{margin-inline:max(5vw,16px,calc(50vw - 480px));gap:28px}.vc>:first-child{padding-left:0;padding-right:0}.glyph{border-radius:16px;padding-inline:24px}dl{font-size:16px;grid-template-columns:auto 1fr!important}}
 </style>
@@ -166,7 +165,7 @@ footer{background:var(--deep);color:var(--pale);padding-block:32px}
   <div class="steps" id="places"></div>
   <h3>Then change the shape to show how the air gets out</h3>
   <p class="lead">Here on the ridge shape. The same changes work on the others.</p>
-  <div class="steps six" id="manners"></div>
+  <div class="steps" id="manners"></div>
   <h3>A dot means your voice is on</h3>
   <p class="lead">Put a hand on your throat and say “sss”, then “zzz”. The buzz is the dot. Only stops and air sounds need it: [m], [l] and [ɹ] are normally voiced anyway.</p>
   <div class="build"><div class="show" id="show" aria-live="polite"></div><div class="pick" id="pick"></div></div>
@@ -320,7 +319,7 @@ $('ex-latin').innerHTML=fig('<span class="lat">j</span>','Latin IPA')+'<i>→</i
 
 /* ---- consonant lessons ---- */
 const shape=(d,w=50)=>`<svg class="s" viewBox="-3 -3 ${w+6} 56" aria-hidden="true"><path d="${d}"/></svg>`;
-$('places').innerHTML=[['M25 0A25 25 0 0 0 25 50','Lips','Soft and round.',25],['M25 0L0 25L25 50','Teeth','Hard and sharp. In [f], the upper teeth reach over the lower lip.',25],['M0 50V0L50 50','Ridge','The tongue goes up at the front, just behind the teeth.'],['M0 50L25 0L50 50','Palate','The tongue goes up in the middle.'],['M50 50V0L0 50','Velum','The tongue goes up at the back.']].map(([d,n,t,w])=>`<div>${shape(d,w)}<h3>${n}</h3><p>${t}</p></div>`).join('');
+$('places').innerHTML=[['M25 0A25 25 0 0 0 25 50','Lips','Soft and round.','[p] in “pen”',25],['M34 0L0 34M9 25A25 25 0 0 0 34 50','Lip + teeth','The upper teeth reach over the lower lip.','[f] in “fan”',34],['M25 0L0 25L25 50','Teeth','Hard and sharp. The tongue touches them.','[θ] in “thin”',25],['M0 50V0L50 50','Ridge','The tongue goes up at the front, just behind the teeth.','[t] in “tea”'],['M0 50L25 0L50 50','Palate','The tongue goes up in the middle.','[ɲ] in “jalapeño”'],['M50 50V0L0 50','Velum','The tongue goes up at the back.','[k] in “cat”']].map(([d,n,t,e,w])=>`<div>${shape(d,w)}<h3>${n}</h3><p class="eg">${e}</p><p>${t}</p></div>`).join('');
 $('manners').innerHTML=[['t','Cross','The air is stopped.'],['n','Curl','The air goes through the nose.'],['s','Short line','The air squeezes through and hisses.'],['ɹ','Gap','The tongue comes close but doesn’t touch.'],['ɾ','Short second line','The tongue taps once.'],['r','Doubled','The tongue trills.']].map(([c,n,t])=>`<div>${sign(c,'dim')}<h3>${n} [${c}]</h3><p>${t}</p></div>`).join('');
 let b={p:3,m:2,v:1};
 const btn=(k,i,t,on,off)=>`<button data-k="${k}" data-i="${i}" aria-pressed="${on}"${off?' disabled':''}>${t}</button>`;
