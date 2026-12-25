@@ -2,7 +2,7 @@
 
 **An alternative to the International Phonetic Alphabet (IPA), with signs that show you how to make the sound.**
 
-[**visualipa.org**](https://visualipa.org) · [Download the font](https://github.com/ShacharHarshuv/vowel-chart/raw/main/fonts/VisualIPA.ttf)
+[**visualipa.org**](https://visualipa.org) · [Download the font](https://github.com/ShacharHarshuv/visual-ipa/raw/main/fonts/VisualIPA.ttf)
 
 Latin IPA gives a sound a letter. Visual IPA shows you how to make it: where your tongue is, what your lips do and how the air gets out. This is the word "moon":
 
@@ -60,7 +60,7 @@ Version 1.3 has 39 consonants, 28 vowels and 4 glides. The goal is to cover ever
 - Uvular and pharyngeal sounds, such as [q] and [ħ] in Arabic
 - Clicks, such as [ǃ] in Zulu
 
-Ideas and corrections are welcome, especially from linguists and language learners. Please [open an issue](https://github.com/ShacharHarshuv/vowel-chart/issues).
+Ideas and corrections are welcome, especially from linguists and language learners. Please [open an issue](https://github.com/ShacharHarshuv/visual-ipa/issues).
 
 ## What's in this repository
 
